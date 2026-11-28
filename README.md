@@ -1,0 +1,72 @@
+# what-the-flops
+
+**What the FLOPS?! / 你算什么东西？**
+
+[简体中文](README.zh-CN.md)
+
+Forget the marketing name. Show me what you can compute. Different metric, different identity.
+
+An open, bilingual accelerator equivalence calculator with a deliberately unserious naming system. Compare theoretical specifications across vendors and generations, then invent a virtual SKU. RTX PRO 6000 vs. B300 on the demo's FP4 figures? **That's a B40!**
+
+## Run locally
+
+Open `index.html` in a browser. No Node.js, package installation, network requests or server required. To regenerate the standalone HTML after changing the source or data:
+
+```sh
+python3 build.py
+```
+
+The repository root can also be served directly using GitHub Pages or another static host.
+
+## Versioning
+
+Use Conventional Commits and tag releases as `vMAJOR.MINOR.PATCH`. During 0.x development, bump the patch for fixes and the minor for new features. Set `version` in `data/accelerators.json` and run `python3 build.py` to update the standalone page.
+
+## Features
+
+- 23 accelerator models from 8 vendors; compare BF16, FP8, FP4, memory, bandwidth, interconnect and reported power.
+- Fictional per-card aliases, multi-card equivalence, nearest matches, and custom tiers.
+- Roofline estimates; searchable specifications, field-level sources and JSON export.
+- English and Simplified Chinese, with live switching that keeps current selections. Browser language determines the initial locale; language and theme preferences are saved where browser storage is available.
+- Responsive, touch-friendly layouts. The metric matrix and catalog reflow into readable cards on narrow screens.
+
+## How the roast works
+
+The reference card's model number is an arbitrary linear scale. Multiply it by the per-card ratio for a chosen metric and round it based on the scale of the reference number. Prefixes and suffixes are retained. For example, with the inherited demo values:
+
+```text
+RTX PRO 6000 / B300 (FP4) = 2,000 / 13,500 ≈ 0.148
+300 × 0.148 ≈ 44.44 → B40
+```
+
+The result is a fictional alias, not a real SKU, a product tier, or a claim of equal application performance. Power does not generate a performance alias. Multi-card ratios are calculated separately.
+
+## Data conventions and limitations
+
+- Matrix throughput is dense TFLOPS, with sparsity normalized only when the convention is known. FP4 formats may differ. Missing values never count as zero.
+- `official`, `derived`, and `estimate` indicate source status. Strict mode excludes estimates.
+- Memory capacity is in GB, bandwidth in TB/s, interconnect in GB/s, and board power in W. Reported link topology and direction can differ. Summing multi-card specs does not imply linear application scaling or single-card memory access.
+- Roofline is an ideal upper bound: `min(peak TFLOPS, bandwidth TB/s × FLOP/byte)`. It does not predict tokens/s or account for kernel efficiency, interconnect or precision conversion.
+- B300 uses nominal physical memory (288 GB); HGX documentation also lists 270 GB. RTX PRO 6000 refers to Server Edition, not PRO 6000D. Server Edition sparse/dense conversion remains provisional.
+- The initial release (v0.1.0) uses the 2026-11-28 demo data snapshot. The hardware figures have not been independently reverified for this release. Some domestic accelerator specifications are unverified or absent. This is not a production procurement or SLA database.
+
+## Source layout
+
+```text
+.
+├── index.html             # Generated standalone web page
+├── build.py               # Standard-library build and data validation
+├── README.md
+├── README.zh-CN.md
+├── data/
+│   └── accelerators.json  # Specs, source URLs, field notes and status
+└── src/
+    ├── index.html         # HTML template
+    ├── style.css          # Responsive UI and themes
+    ├── i18n.js            # English/Chinese interface and metadata
+    └── app.js             # Calculator, alias generation and catalog
+```
+
+## Roadmap
+
+Normalize field-level evidence and measurement conventions, add reproducible GEMM / AllReduce / AllGather benchmarks, and maintain model-specific prefill and decode results separately from theoretical specs. Community contributions should include primary sources or reproducible measurements.

@@ -1,0 +1,1281 @@
+{
+  "version": "0.1.0",
+  "as_of": "2026-11-28",
+  "sources": {
+    "hgx": {
+      "title": "NVIDIA HGX 官方规格",
+      "url": "https://www.nvidia.com/en-us/data-center/hgx/"
+    },
+    "b300": {
+      "title": "NVIDIA Blackwell Ultra Datasheet（HGX B300）",
+      "url": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet?xs=443990"
+    },
+    "b300mem": {
+      "title": "NVIDIA DGX B300 用户指南（物理显存）",
+      "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/dgxb300-user-guide.pdf"
+    },
+    "h100": {
+      "title": "NVIDIA H100 官方规格（稠密为稀疏的一半）",
+      "url": "https://wwwdev.nvidia.cn/data-center/h100/"
+    },
+    "h200": {
+      "title": "NVIDIA H200 官方规格",
+      "url": "https://www.nvidia.com/en-us/data-center/h200/"
+    },
+    "pro": {
+      "title": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
+    },
+    "proarch": {
+      "title": "NVIDIA RTX Blackwell PRO 架构白皮书（Workstation 版稠密/稀疏口径）",
+      "url": "https://www.nvidia.cn/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1.0.pdf"
+    },
+    "blis": {
+      "title": "BLIS Catalog（第三方汇编）",
+      "url": "https://inference-sim.github.io/blis-catalog/latest/reference/hardware/"
+    },
+    "amd350": {
+      "title": "AMD Instinct MI350X 官方规格",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html"
+    },
+    "amd": {
+      "title": "AMD Accelerator Specifications",
+      "url": "https://www.amd.com/en/products/specifications/accelerators.html"
+    },
+    "amd300": {
+      "title": "AMD Instinct MI300X 8 卡平台官方规格",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html"
+    },
+    "mtt": {
+      "title": "摩尔线程 MTT S5000 产品页",
+      "url": "https://www.mthreads.com/product/S5000"
+    },
+    "mtt2": {
+      "title": "模力方舟 S5000 规格（AI 稠密未明确精度）",
+      "url": "https://www.moark.com/docs/compute/clusters_gpu/moore_gpu"
+    },
+    "metax500": {
+      "title": "沐曦 C500 官方产品页",
+      "url": "https://www.metax-tech.com/prod.html?cid=107&id=21"
+    },
+    "metax550": {
+      "title": "沐曦 C550 官方产品页",
+      "url": "https://www.metax-tech.com/prod.html?cid=107&id=35"
+    },
+    "report": {
+      "title": "国信证券 2026 电子行业投资策略（第三方资料）",
+      "url": "https://pdf.dfcfw.com/pdf/H3_AP202512311811805636_1.pdf?1767172369000.pdf="
+    },
+    "domestic": {
+      "title": "AI 算力卡百科（第三方资料，待厂商确认）",
+      "url": "https://mirrorfrog.com/docs/comparison/"
+    },
+    "domestic2": {
+      "title": "AI 算力卡百科 国产替代专栏（第三方资料）",
+      "url": "https://mirrorfrog.com/blog/tags/domestic-substitution/"
+    },
+    "ppu": {
+      "title": "复旦 SMI 实验室 SEAM 公开文档（第三方资料）",
+      "url": "https://github.com/Fudan-SMI-lab/SEAM/blob/main/docs/gpu_docs/%E9%98%BF%E9%87%8C%E5%B9%B3%E5%A4%B4%E5%93%A5PPU.md"
+    }
+  },
+  "cards": [
+    {
+      "id": "b300",
+      "vendor": "NVIDIA",
+      "name": "B300",
+      "arch": "Blackwell Ultra",
+      "form": "HGX SXM",
+      "stack": "CUDA",
+      "fields": {
+        "bf16": {
+          "value": 2250,
+          "status": "derived",
+          "sources": [
+            "hgx",
+            "b300"
+          ],
+          "note": "4.5 PFLOPS sparse ÷ 2"
+        },
+        "fp8": {
+          "value": 4500,
+          "status": "derived",
+          "sources": [
+            "hgx",
+            "b300"
+          ],
+          "note": "9 PFLOPS sparse ÷ 2"
+        },
+        "fp4": {
+          "value": 13500,
+          "status": "derived",
+          "sources": [
+            "hgx",
+            "b300"
+          ],
+          "note": "HGX 8 卡 NVFP4 dense 108 PFLOPS ÷ 8；单卡规格表四舍五入为 14 PFLOPS"
+        },
+        "mem": {
+          "value": 288,
+          "status": "official",
+          "sources": [
+            "b300mem"
+          ],
+          "note": "DGX 标称物理容量；HGX 规格表另列 270 GB"
+        },
+        "bw": {
+          "value": 7.7,
+          "status": "official",
+          "sources": [
+            "b300"
+          ],
+          "note": "HGX B300 单卡规格"
+        },
+        "link": {
+          "value": 1800,
+          "status": "official",
+          "sources": [
+            "hgx"
+          ],
+          "note": "NVLink 双向聚合"
+        },
+        "power": {
+          "value": 1100,
+          "status": "official",
+          "sources": [
+            "b300"
+          ],
+          "note": ""
+        }
+      },
+      "note": "HGX B300，不与 GB300 混用。标称显存不等于可用显存。",
+      "nickname_scale": {
+        "prefix": "B",
+        "number": 300,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "b200",
+      "vendor": "NVIDIA",
+      "name": "B200",
+      "arch": "Blackwell",
+      "form": "HGX SXM",
+      "stack": "CUDA",
+      "fields": {
+        "bf16": {
+          "value": 2250,
+          "status": "derived",
+          "sources": [
+            "hgx"
+          ],
+          "note": "36 PFLOPS sparse ÷ 8 ÷ 2"
+        },
+        "fp8": {
+          "value": 4500,
+          "status": "derived",
+          "sources": [
+            "hgx"
+          ],
+          "note": "72 PFLOPS sparse ÷ 8 ÷ 2"
+        },
+        "fp4": {
+          "value": 9000,
+          "status": "derived",
+          "sources": [
+            "hgx"
+          ],
+          "note": "72 PFLOPS dense ÷ 8"
+        },
+        "mem": {
+          "value": 180,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": "HGX B200 常见标称规格"
+        },
+        "bw": {
+          "value": 7.7,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 1800,
+          "status": "official",
+          "sources": [
+            "hgx"
+          ],
+          "note": ""
+        },
+        "power": null
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "B",
+        "number": 200,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "pro6000",
+      "vendor": "NVIDIA",
+      "name": "RTX PRO 6000",
+      "arch": "Blackwell",
+      "form": "Server Edition",
+      "stack": "CUDA",
+      "fields": {
+        "bf16": {
+          "value": 500,
+          "status": "estimate",
+          "sources": [
+            "pro",
+            "proarch"
+          ],
+          "note": "官网 1 PFLOPS；按架构白皮书稀疏/稠密口径折半，服务器版口径待进一步核验"
+        },
+        "fp8": {
+          "value": 1000,
+          "status": "estimate",
+          "sources": [
+            "pro",
+            "proarch"
+          ],
+          "note": "官网 2 PFLOPS，按稀疏口径折半"
+        },
+        "fp4": {
+          "value": 2000,
+          "status": "estimate",
+          "sources": [
+            "pro",
+            "proarch"
+          ],
+          "note": "官网 4 PFLOPS，按稀疏口径折半"
+        },
+        "mem": {
+          "value": 96,
+          "status": "official",
+          "sources": [
+            "pro"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 1.597,
+          "status": "official",
+          "sources": [
+            "pro"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": {
+          "value": 600,
+          "status": "official",
+          "sources": [
+            "pro"
+          ],
+          "note": ""
+        }
+      },
+      "note": "Server Edition；不是 PRO 6000D 或 Workstation Edition；无 NVLink 等效互联数据。",
+      "nickname_scale": {
+        "prefix": "PRO",
+        "number": 6000,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "h100",
+      "vendor": "NVIDIA",
+      "name": "H100",
+      "arch": "Hopper",
+      "form": "SXM",
+      "stack": "CUDA",
+      "fields": {
+        "bf16": {
+          "value": 989.5,
+          "status": "derived",
+          "sources": [
+            "h100"
+          ],
+          "note": "1979 sparse ÷ 2"
+        },
+        "fp8": {
+          "value": 1979,
+          "status": "derived",
+          "sources": [
+            "h100"
+          ],
+          "note": "3958 sparse ÷ 2"
+        },
+        "fp4": null,
+        "mem": {
+          "value": 80,
+          "status": "official",
+          "sources": [
+            "h100"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 3.35,
+          "status": "official",
+          "sources": [
+            "h100"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 900,
+          "status": "official",
+          "sources": [
+            "h100"
+          ],
+          "note": ""
+        },
+        "power": {
+          "value": 700,
+          "status": "official",
+          "sources": [
+            "h100"
+          ],
+          "note": ""
+        }
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "H",
+        "number": 100,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "h200",
+      "vendor": "NVIDIA",
+      "name": "H200",
+      "arch": "Hopper",
+      "form": "SXM",
+      "stack": "CUDA",
+      "fields": {
+        "bf16": {
+          "value": 989.5,
+          "status": "derived",
+          "sources": [
+            "h200"
+          ],
+          "note": "1979 FP16 sparse ÷ 2；BF16 同 Hopper 矩阵吞吐"
+        },
+        "fp8": {
+          "value": 1979,
+          "status": "derived",
+          "sources": [
+            "h200"
+          ],
+          "note": ""
+        },
+        "fp4": null,
+        "mem": {
+          "value": 141,
+          "status": "official",
+          "sources": [
+            "h200"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 4.8,
+          "status": "official",
+          "sources": [
+            "h200"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 900,
+          "status": "official",
+          "sources": [
+            "h200"
+          ],
+          "note": ""
+        },
+        "power": {
+          "value": 700,
+          "status": "official",
+          "sources": [
+            "h200"
+          ],
+          "note": ""
+        }
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "H",
+        "number": 200,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "a100",
+      "vendor": "NVIDIA",
+      "name": "A100 80GB",
+      "arch": "Ampere",
+      "form": "SXM",
+      "stack": "CUDA",
+      "fields": {
+        "bf16": {
+          "value": 312,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "fp8": null,
+        "fp4": null,
+        "mem": {
+          "value": 80,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 2.039,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 600,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": "第三方单向 300 GB/s ×2"
+        },
+        "power": null
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "A",
+        "number": 100,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "l40s",
+      "vendor": "NVIDIA",
+      "name": "L40S",
+      "arch": "Ada Lovelace",
+      "form": "PCIe",
+      "stack": "CUDA",
+      "fields": {
+        "bf16": {
+          "value": 362.05,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "fp8": {
+          "value": 733,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "fp4": null,
+        "mem": {
+          "value": 48,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 0.864,
+          "status": "estimate",
+          "sources": [
+            "blis"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": null
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "L",
+        "number": 40,
+        "suffix": "S"
+      }
+    },
+    {
+      "id": "mi350x",
+      "vendor": "AMD",
+      "name": "MI350X",
+      "arch": "CDNA 4",
+      "form": "OAM",
+      "stack": "ROCm",
+      "fields": {
+        "bf16": {
+          "value": 2300,
+          "status": "official",
+          "sources": [
+            "amd350"
+          ],
+          "note": ""
+        },
+        "fp8": {
+          "value": 4600,
+          "status": "official",
+          "sources": [
+            "amd350"
+          ],
+          "note": "OCP FP8"
+        },
+        "fp4": {
+          "value": 9200,
+          "status": "official",
+          "sources": [
+            "amd350"
+          ],
+          "note": "MXFP4，和 NVFP4 不同格式"
+        },
+        "mem": {
+          "value": 288,
+          "status": "official",
+          "sources": [
+            "amd350"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 8,
+          "status": "official",
+          "sources": [
+            "amd350"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": {
+          "value": 1000,
+          "status": "official",
+          "sources": [
+            "amd350"
+          ],
+          "note": "Typical board power"
+        }
+      },
+      "note": "FP4 为 MXFP4；不能假设和 NVFP4 有相同数值行为。",
+      "nickname_scale": {
+        "prefix": "MI",
+        "number": 350,
+        "suffix": "X"
+      }
+    },
+    {
+      "id": "mi325x",
+      "vendor": "AMD",
+      "name": "MI325X",
+      "arch": "CDNA 3",
+      "form": "OAM",
+      "stack": "ROCm",
+      "fields": {
+        "bf16": {
+          "value": 1300,
+          "status": "official",
+          "sources": [
+            "amd"
+          ],
+          "note": ""
+        },
+        "fp8": {
+          "value": 2610,
+          "status": "official",
+          "sources": [
+            "amd"
+          ],
+          "note": ""
+        },
+        "fp4": null,
+        "mem": {
+          "value": 256,
+          "status": "official",
+          "sources": [
+            "amd"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 6,
+          "status": "official",
+          "sources": [
+            "amd"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": {
+          "value": 1000,
+          "status": "official",
+          "sources": [
+            "amd"
+          ],
+          "note": ""
+        }
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "MI",
+        "number": 325,
+        "suffix": "X"
+      }
+    },
+    {
+      "id": "mi300x",
+      "vendor": "AMD",
+      "name": "MI300X",
+      "arch": "CDNA 3",
+      "form": "OAM",
+      "stack": "ROCm",
+      "fields": {
+        "bf16": {
+          "value": 1312.5,
+          "status": "derived",
+          "sources": [
+            "amd300"
+          ],
+          "note": "8 卡总 10.5 PFLOPS ÷ 8"
+        },
+        "fp8": {
+          "value": 2612.5,
+          "status": "derived",
+          "sources": [
+            "amd300"
+          ],
+          "note": "8 卡总 20.9 PFLOPS ÷ 8"
+        },
+        "fp4": null,
+        "mem": {
+          "value": 192,
+          "status": "derived",
+          "sources": [
+            "amd300"
+          ],
+          "note": "8 卡约 1.5 TB；单卡 192 GB"
+        },
+        "bw": {
+          "value": 5.3,
+          "status": "official",
+          "sources": [
+            "amd300"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": null
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "MI",
+        "number": 300,
+        "suffix": "X"
+      }
+    },
+    {
+      "id": "s5000",
+      "vendor": "摩尔线程",
+      "name": "MTT S5000",
+      "arch": "平湖 PH100",
+      "form": "GPU",
+      "stack": "MUSA",
+      "fields": {
+        "bf16": {
+          "value": 400,
+          "status": "estimate",
+          "sources": [
+            "domestic2"
+          ],
+          "note": "第三方 BF16/FP16 数值，待厂商确认"
+        },
+        "fp8": {
+          "value": 1000,
+          "status": "estimate",
+          "sources": [
+            "mtt",
+            "mtt2",
+            "domestic2"
+          ],
+          "note": "厂商宣称 AI 稠密 1000 TFLOPS；具体归为 FP8 依据第三方，待确认"
+        },
+        "fp4": null,
+        "mem": {
+          "value": 80,
+          "status": "official",
+          "sources": [
+            "mtt",
+            "mtt2"
+          ],
+          "note": "产品资料与服务商规格一致"
+        },
+        "bw": {
+          "value": 1.6,
+          "status": "official",
+          "sources": [
+            "mtt",
+            "mtt2"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 784,
+          "status": "estimate",
+          "sources": [
+            "mtt2"
+          ],
+          "note": "服务商标称 MTLink 8 卡互联；方向口径待核对"
+        },
+        "power": null
+      },
+      "note": "支持原生 FP8。官方综合训练对标 H100 的结果不代表逐项规格相同。",
+      "nickname_scale": {
+        "prefix": "S",
+        "number": 5000,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "910b",
+      "vendor": "华为",
+      "name": "Ascend 910B",
+      "arch": "Da Vinci",
+      "form": "NPU",
+      "stack": "CANN",
+      "fields": {
+        "bf16": {
+          "value": 256,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": "不同版本规格可能不同"
+        },
+        "fp8": null,
+        "fp4": null,
+        "mem": {
+          "value": 64,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 1.2,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": {
+          "value": 310,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        }
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "Ascend ",
+        "number": 910,
+        "suffix": "B"
+      }
+    },
+    {
+      "id": "910c",
+      "vendor": "华为",
+      "name": "Ascend 910C",
+      "arch": "Da Vinci",
+      "form": "双芯 NPU",
+      "stack": "CANN",
+      "fields": {
+        "bf16": {
+          "value": 800,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": "第三方标称，双芯板卡口径"
+        },
+        "fp8": null,
+        "fp4": null,
+        "mem": {
+          "value": 128,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 3.2,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": {
+          "value": 600,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        }
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "Ascend ",
+        "number": 910,
+        "suffix": "C"
+      }
+    },
+    {
+      "id": "950dt",
+      "vendor": "华为",
+      "name": "Ascend 950DT",
+      "arch": "Da Vinci v5",
+      "form": "NPU",
+      "stack": "CANN",
+      "fields": {
+        "bf16": {
+          "value": 547,
+          "status": "estimate",
+          "sources": [
+            "domestic2"
+          ],
+          "note": ""
+        },
+        "fp8": {
+          "value": 1034,
+          "status": "estimate",
+          "sources": [
+            "domestic2"
+          ],
+          "note": ""
+        },
+        "fp4": {
+          "value": 2007,
+          "status": "estimate",
+          "sources": [
+            "domestic2"
+          ],
+          "note": "MXFP4"
+        },
+        "mem": {
+          "value": 144,
+          "status": "estimate",
+          "sources": [
+            "domestic2"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 4,
+          "status": "estimate",
+          "sources": [
+            "domestic2"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": {
+          "value": 500,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        }
+      },
+      "note": "该条目仅作演示用第三方规格，未获厂商原始规格确认。",
+      "nickname_scale": {
+        "prefix": "Ascend ",
+        "number": 950,
+        "suffix": "DT"
+      }
+    },
+    {
+      "id": "bw1000",
+      "vendor": "海光",
+      "name": "BW1000",
+      "arch": "DCU",
+      "form": "加速卡",
+      "stack": "DTK",
+      "fields": {},
+      "note": "独立型号占位：暂不把深算三号的公开数字直接映射为 BW1000。待补板卡与实测规格。",
+      "nickname_scale": {
+        "prefix": "BW",
+        "number": 1000,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "dcu3",
+      "vendor": "海光",
+      "name": "深算三号",
+      "arch": "DCU",
+      "form": "加速卡",
+      "stack": "DTK",
+      "fields": {
+        "bf16": {
+          "value": 350,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": "第三方表列 FP/BF16，具体口径待核实"
+        },
+        "mem": {
+          "value": 64,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 1.024,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 448,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": "方向口径待核实"
+        },
+        "power": {
+          "value": 350,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": ""
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "c500",
+      "vendor": "沐曦",
+      "name": "曦云 C500",
+      "arch": "MXC",
+      "form": "PCIe",
+      "stack": "MXMACA",
+      "fields": {
+        "bf16": {
+          "value": 240,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": "第三方表列 FP/BF16"
+        },
+        "mem": {
+          "value": 64,
+          "status": "official",
+          "sources": [
+            "metax500"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 1.8,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": ""
+        },
+        "link": null,
+        "power": {
+          "value": 350,
+          "status": "official",
+          "sources": [
+            "metax500"
+          ],
+          "note": ""
+        }
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "C",
+        "number": 500,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "c550",
+      "vendor": "沐曦",
+      "name": "曦云 C550",
+      "arch": "MXC",
+      "form": "OAM",
+      "stack": "MXMACA",
+      "fields": {
+        "mem": {
+          "value": 64,
+          "status": "official",
+          "sources": [
+            "metax550"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 896,
+          "status": "official",
+          "sources": [
+            "metax550"
+          ],
+          "note": "八卡全互连，方向口径待核实"
+        },
+        "power": {
+          "value": 450,
+          "status": "official",
+          "sources": [
+            "metax550"
+          ],
+          "note": ""
+        }
+      },
+      "note": "公开产品页未给明确的各精度矩阵峰值，暂留空。",
+      "nickname_scale": {
+        "prefix": "C",
+        "number": 550,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "c600",
+      "vendor": "沐曦",
+      "name": "曦云 C600",
+      "arch": "MXC",
+      "form": "加速卡",
+      "stack": "MXMACA",
+      "fields": {
+        "bf16": {
+          "value": 500,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        },
+        "fp8": {
+          "value": 1000,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        },
+        "mem": {
+          "value": 144,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 3.6,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": "不同资料存在差异"
+        },
+        "power": {
+          "value": 400,
+          "status": "estimate",
+          "sources": [
+            "domestic"
+          ],
+          "note": ""
+        }
+      },
+      "note": "",
+      "nickname_scale": {
+        "prefix": "C",
+        "number": 600,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "mlu590",
+      "vendor": "寒武纪",
+      "name": "MLU590",
+      "arch": "MLUarch",
+      "form": "加速卡",
+      "stack": "NeuWare",
+      "fields": {
+        "bf16": {
+          "value": 314.6,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": "第三方表列 FP/BF16"
+        },
+        "mem": {
+          "value": 96,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": ""
+        },
+        "bw": {
+          "value": 2.7,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 512,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": "方向口径待核实"
+        },
+        "power": {
+          "value": 550,
+          "status": "estimate",
+          "sources": [
+            "report"
+          ],
+          "note": ""
+        }
+      },
+      "note": "第三方规格存在显存、功耗差异，暂采用同一报告口径。",
+      "nickname_scale": {
+        "prefix": "MLU",
+        "number": 590,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "mlu690",
+      "vendor": "寒武纪",
+      "name": "MLU690",
+      "arch": "MLUarch",
+      "form": "加速卡",
+      "stack": "NeuWare",
+      "fields": {},
+      "note": "不同公开资料对算力、显存等描述不一致，待核实后补齐。",
+      "nickname_scale": {
+        "prefix": "MLU",
+        "number": 690,
+        "suffix": ""
+      }
+    },
+    {
+      "id": "810e",
+      "vendor": "平头哥",
+      "name": "真武 810E",
+      "arch": "PPU",
+      "form": "PCIe",
+      "stack": "PPU SDK",
+      "fields": {
+        "mem": {
+          "value": 96,
+          "status": "estimate",
+          "sources": [
+            "ppu"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 700,
+          "status": "estimate",
+          "sources": [
+            "ppu"
+          ],
+          "note": "方向口径待核实"
+        },
+        "power": {
+          "value": 400,
+          "status": "estimate",
+          "sources": [
+            "ppu"
+          ],
+          "note": "≤400 W"
+        }
+      },
+      "note": "不根据 H20/H100 对标宣传反推精度算力。",
+      "nickname_scale": {
+        "prefix": "真武 ",
+        "number": 810,
+        "suffix": "E"
+      }
+    },
+    {
+      "id": "m890",
+      "vendor": "平头哥",
+      "name": "真武 M890",
+      "arch": "PPU",
+      "form": "加速卡",
+      "stack": "PPU SDK",
+      "fields": {
+        "mem": {
+          "value": 144,
+          "status": "estimate",
+          "sources": [
+            "ppu"
+          ],
+          "note": ""
+        },
+        "link": {
+          "value": 800,
+          "status": "estimate",
+          "sources": [
+            "ppu"
+          ],
+          "note": "方向口径待核实"
+        }
+      },
+      "note": "仅记录第三方可追溯参数，具体峰值待补。",
+      "nickname_scale": {
+        "prefix": "M",
+        "number": 890,
+        "suffix": ""
+      }
+    }
+  ]
+}
