@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文
 
-一个跨厂商、跨代、跨卡型的 AI 加速卡规格比较器。可离线比较 9 家厂商的 34 种加速卡配置，按单卡规格换算。
+一个跨厂商、跨代、跨卡型的 AI 加速卡规格比较器。可离线比较 9 家厂商的 35 种加速卡配置，按单卡规格换算。
 
 ## 使用
 
@@ -37,7 +37,7 @@
 
 ## 比较口径
 
-- 默认按矩阵 Dense TFLOPS 比较相同精度，而不是把 sparse、dense 或 TOPS 混用；FP4 的 NVFP4、MXFP4 格式不同，不能视为等价数值行为。
+- FP16 与 BF16 分别取数。标有星号的张量峰值尚未确认稠密口径，严格模式会排除这些估计。默认按相同精度比较，而不是把 sparse、dense 或 TOPS 混用；FP4 的 NVFP4、MXFP4 格式不同，不能视为等价数值行为。
 - 多卡比值为 `A_per_card * A_count / (B_per_card * B_count)`；各卡的理论规格线性相加不代表端到端性能线性扩展。
 - 显存容量用 GB，显存带宽用 TB/s，互联用 GB/s，功耗用 W。互联方向、拓扑和功耗测量定义并不完全一致，需复核。
 - Roofline 用 `min(peak_TFLOPS, memory_TBps * arithmetic_intensity_FLOP_per_byte)`。不考虑通信、框架、实际 kernel 效率和运行时开销。
@@ -55,4 +55,4 @@
 
 ## 数据说明
 
-每项可计算规格都在 `data/accelerators.json` 记录 `value`、`status`、`sources`、`evidence` 和 `checked_on`。每个来源 ID 对应一份具名文档和 URL；`evidence` 将该文档的表项、原值、单位和必要的换算过程对应到具体字段。`checked_on` 表示本项目上次对照文档的日期。口径有分歧的字段可用 `withheld` 附依据说明，数值留空。网页和导出 JSON 使用同一份记录。规格纠正与代表性缺口见[本轮数据核对记录](docs/data-audit-2026-11-28.zh-CN.md)。
+每项可计算规格都在 `data/accelerators.json` 记录 `value`、`status`、`sources`、`evidence` 和 `checked_on`。每个来源 ID 对应一份具名文档和 URL；`evidence` 将该文档的表项、原值、单位和必要的换算过程对应到具体字段。`checked_on` 表示本项目上次对照文档的日期。口径有分歧的字段可用 `withheld` 附依据说明，数值留空。网页和导出 JSON 使用同一份记录。详见[规格库核验记录](docs/data-audit-2026-11-28.zh-CN.md)与[S5000、BW1000、M890 专项复核](docs/data-audit-2026-11-29.zh-CN.md)。

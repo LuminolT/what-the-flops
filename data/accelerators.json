@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "as_of": "2026-11-28",
+  "version": "0.3.0",
+  "as_of": "2026-11-29",
   "sources": {
     "b300": {
       "title": "NVIDIA Blackwell Ultra datasheet, p. 5 (HGX B300)",
@@ -161,6 +161,78 @@
     "mtt4000data": {
       "title": "Moore Threads · MTT S4000 Product Specifications",
       "url": "https://docs.mthreads.com/s4000/s4000-doc-online/product_specifications/"
+    },
+    "s5000press": {
+      "title": "MyDrivers · MTT S5000 launch report (2026-02-12)",
+      "url": "https://news.mydrivers.com/1/1103/1103881.htm"
+    },
+    "s5000table": {
+      "title": "MirrorFrog · PH100 / MTT S5000 specifications",
+      "url": "https://mirrorfrog.com/docs/cards/others/moore-threads-mtt-s5000/"
+    },
+    "s5000case": {
+      "title": "PH100 training case study · Hardware Context",
+      "url": "https://github.com/open-infra-skills/infra-skills/blob/main/skills/accelerators/optimize-musa-training/references/s5000-case-study.md"
+    },
+    "ihep2026": {
+      "title": "IHEP · HEPiX facility plans, slide 10",
+      "url": "https://indico.cern.ch/event/1598655/contributions/7028377/attachments/3259850/5820311/IHEP%20%28China%29%20Facility%20Evolution%20Plans.pdf#page=10"
+    },
+    "bwaward": {
+      "title": "IHEP · X7950H0 equipment award, item 1",
+      "url": "https://www.ccgp.gov.cn/cggg/zygg/zbgg/202602/t20260204_26148974.htm"
+    },
+    "bwfbpic": {
+      "title": "BW1000 Fourier–Bessel PIC study · experimental platform, Table 2",
+      "url": "https://arxiv.org/html/2609.06680v1#S6.T2"
+    },
+    "m890aliyun": {
+      "title": "Alibaba Cloud · M890P and M890L instance configurations",
+      "url": "https://help.aliyun.com/zh/document_detail/3181606.html"
+    },
+    "m890cluster": {
+      "title": "Alibaba Cloud · GP9A and GP9AS specifications",
+      "url": "https://www.aliyun.com/product/lingjun-hypernode"
+    },
+    "m890gemm": {
+      "title": "T-Head Developer · FP8 blockwise GEMM on M890, §§2.3, 3.1",
+      "url": "https://developer.t-head.cn/blogDetail?bizType=BLOG&id=52"
+    },
+    "m890tfu": {
+      "title": "T-Head Developer · FlashMLA group conflicts, §5.5 (TFU definition)",
+      "url": "https://developer.t-head.cn/blogDetail?bizType=BLOG&id=36"
+    },
+    "m890board": {
+      "title": "M890P card 4 microbenchmark · device identification",
+      "url": "https://gitcode.com/xxy20183691/BM/blob/9221f6624d7c3525bb8cd31fd1c7f50967accf01/BW/test_peak/results/dram_card4_final_20260929/README.md"
+    },
+    "m890attrs": {
+      "title": "M890P card 4 microbenchmark · raw device attributes",
+      "url": "https://gitcode.com/xxy20183691/BM/blob/9221f6624d7c3525bb8cd31fd1c7f50967accf01/BW/test_peak/results/dram_card4_final_20260929/dram_read_card4_full_raw.csv"
+    },
+    "m890field": {
+      "title": "WAIC 2026 field notes · Lingjun M890 interview",
+      "url": "https://arthurzhou.ai/waic-h1/site/"
+    },
+    "m890benchfp16": {
+      "title": "ZW-M890P microbenchmark · FP16 MMA run log",
+      "url": "https://gitcode.com/xxy20183691/BM/blob/9221f6624d7c3525bb8cd31fd1c7f50967accf01/tensorcore_peak/results/fp16/result.log"
+    },
+    "m890benchfp4": {
+      "title": "ZW-M890P microbenchmark · MXFP4 GEMM run log",
+      "url": "https://gitcode.com/xxy20183691/BM/blob/9221f6624d7c3525bb8cd31fd1c7f50967accf01/tensorcore_peak/results/mxfp4/result.log"
+    },
+    "m890arch": {
+      "title": "T-Head · Zhenwu M890 architecture guide, v1.0, §§2, 4, 7",
+      "url": "https://developer.t-head.cn/docs_center/doc_detail/index.html?projectId=48&chapterId=768"
+    },
+    "m890mma": {
+      "title": "T-Head Developer · W4A16 MXFP4 GEMM, §5.3",
+      "url": "https://developer.t-head.cn/blogDetail?bizType=BLOG&id=35"
+    },
+    "m890w4a8": {
+      "title": "T-Head Developer · W4A8 on M890, §§2–4",
+      "url": "https://developer.t-head.cn/blogDetail?bizType=BLOG&id=50"
     }
   },
   "cards": [
@@ -281,6 +353,21 @@
             }
           },
           "checked_on": "2026-11-28"
+        },
+        "fp16": {
+          "value": 2250,
+          "status": "derived",
+          "sources": [
+            "b300"
+          ],
+          "note": "",
+          "evidence": {
+            "b300": {
+              "zh": "第 5 页 HGX B300 单 GPU 的 FP16/BF16 行为稀疏 4.5 PFLOPS；脚注 2 规定稠密为一半，即 2,250 TFLOPS。",
+              "en": "Page 5, individual HGX B300 GPU: the FP16/BF16 row gives a sparse 4.5 PFLOPS. Footnote 2 gives dense as half, or 2,250 TFLOPS."
+            }
+          },
+          "checked_on": "2026-11-29"
         }
       },
       "note": "HGX B300 SXM。HGX 参考架构与单卡规格书列出的显存容量不同，详见显存字段的两条来源。",
@@ -646,6 +733,26 @@
             }
           },
           "checked_on": "2026-11-28"
+        },
+        "fp16": {
+          "value": 989.5,
+          "status": "derived",
+          "sources": [
+            "h100",
+            "hopper24"
+          ],
+          "note": "",
+          "evidence": {
+            "h100": {
+              "zh": "H100 SXM 表的 FP16 Tensor Core 稀疏值为 1,979 TFLOPS。",
+              "en": "The FP16 Tensor Core row for H100 SXM lists a sparse 1,979 TFLOPS."
+            },
+            "hopper24": {
+              "zh": "Hopper 2:4 结构化稀疏的理论吞吐率为稠密的两倍，1,979 ÷ 2 = 989.5 TFLOPS。",
+              "en": "Hopper 2:4 sparse throughput is twice the dense rate: 1,979 ÷ 2 = 989.5 TFLOPS."
+            }
+          },
+          "checked_on": "2026-11-29"
         }
       },
       "note": "",
@@ -856,6 +963,21 @@
             }
           },
           "checked_on": "2026-11-28"
+        },
+        "fp16": {
+          "value": 312,
+          "status": "official",
+          "sources": [
+            "a100"
+          ],
+          "note": "",
+          "evidence": {
+            "a100": {
+              "zh": "A100 80 GB SXM 规格表的 FP16 Tensor Core 行列出 312 TFLOPS，另列启用稀疏时的 624。",
+              "en": "A100 80 GB SXM, FP16 Tensor Core row: 312 TFLOPS, with 624 listed separately for sparsity."
+            }
+          },
+          "checked_on": "2026-11-29"
         }
       },
       "note": "",
@@ -2078,34 +2200,63 @@
             }
           },
           "checked_on": "2026-11-28"
+        },
+        "fp8": {
+          "value": 1000,
+          "status": "estimate",
+          "sources": [
+            "mttannual",
+            "s5000press",
+            "s5000table"
+          ],
+          "note": "FP8 精度归属由第三方报道补足。",
+          "evidence": {
+            "mttannual": {
+              "zh": "年报摘要的 S5000 段落列出每卡稠密 AI 峰值 1,000 TFLOPS，未指定这一行的精度。",
+              "en": "The annual report gives a dense AI peak of 1,000 TFLOPS per S5000; it does not attach a precision to that number."
+            },
+            "s5000press": {
+              "zh": "正文将 1,000 TFLOPS 指向单卡 FP8。精度归属来自报道。",
+              "en": "The report attributes the 1,000 TFLOPS figure to FP8 on one card."
+            },
+            "s5000table": {
+              "zh": "80 GB PH100 核心规格及口径说明将 FP8 的 1,000 TFLOPS 标为稠密。",
+              "en": "The 80 GB PH100 listing and its precision note identify the 1,000 TFLOPS FP8 value as dense."
+            }
+          },
+          "checked_on": "2026-11-29"
         }
       },
-      "note": "摩尔线程披露了单卡稠密 AI 总算力；尚无逐精度的张量峰值可用于本条目。",
+      "note": "80 GB PH100。FP8 的单卡比较使用第三方精度归属；BF16 的候选值见来源。",
       "nickname_scale": {
         "prefix": "S",
         "number": 5000,
         "suffix": ""
       },
       "withheld": {
-        "fp8": {
-          "note": "单卡 1,000 TFLOPS 未标明运算精度。",
-          "evidence": {
-            "mttannual": {
-              "zh": "MTT S5000 产品描述给出稠密 AI 算力 1,000 TFLOPS，未单列 FP8 峰值。",
-              "en": "MTT S5000: 1,000 TFLOPS dense AI performance across the product description; no FP8 peak is identified."
-            }
-          },
-          "checked_on": "2026-11-28"
-        },
         "bf16": {
-          "note": "单卡 1,000 TFLOPS 未标明运算精度。",
+          "note": "公开记录分别使用 400 和 500 TFLOPS，尚无可核的厂商 BF16 峰值。",
           "evidence": {
-            "mttannual": {
-              "zh": "MTT S5000 产品描述给出稠密 AI 算力 1,000 TFLOPS，未单列 BF16 峰值。",
-              "en": "MTT S5000: 1,000 TFLOPS dense AI performance across the product description; no BF16 peak is identified."
+            "s5000table": {
+              "zh": "80 GB PH100 规格表合列 BF16/FP16 为 400 TFLOPS。未提供厂商原表供逐精度复核。",
+              "en": "The 80 GB PH100 table groups BF16 and FP16 at 400 TFLOPS without a traceable vendor table for either precision."
+            },
+            "s5000case": {
+              "zh": "Hardware Context：该 PH100 案例用运行方提供的 500 TFLOPS/卡作为稠密 BF16 利用率分母，作者要求核对板型峰值。",
+              "en": "Hardware Context uses an operator-supplied 500 TFLOPS per PH100 as the dense BF16 utilization denominator and asks readers to verify it for their SKU."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
+        },
+        "fp16": {
+          "note": "第三方合列 FP16/BF16，但缺少 FP16 稠密规格的原始出处。",
+          "evidence": {
+            "s5000table": {
+              "zh": "80 GB PH100 规格表合列 BF16/FP16 为 400 TFLOPS。未提供厂商原表供逐精度复核。",
+              "en": "The 80 GB PH100 table groups BF16 and FP16 at 400 TFLOPS without a traceable vendor table for either precision."
+            }
+          },
+          "checked_on": "2026-11-29"
         }
       }
     },
@@ -2372,7 +2523,7 @@
     {
       "id": "bw1000",
       "vendor": "海光",
-      "name": "BW1000",
+      "name": "BW1000 · 模力方舟配置",
       "arch": "DCU",
       "form": "加速卡",
       "stack": "DTK",
@@ -2381,49 +2532,85 @@
           "value": 64,
           "status": "estimate",
           "sources": [
-            "hygonmoark"
+            "hygonmoark",
+            "ihep2026"
           ],
           "note": "服务商规格，待厂商核对。",
           "evidence": {
             "hygonmoark": {
               "zh": "云服务商 BW1000 文档 §2 硬件规格列出 64 GB HBM2e。",
               "en": "BW1000, §2 hardware specifications: 64 GB HBM2e. Cloud provider listing."
+            },
+            "ihep2026": {
+              "zh": "第 10 页 BW1000 一列为 64 GB HBM2e。",
+              "en": "Slide 10 lists 64 GB HBM2e in the BW1000 column."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
         },
         "bw": {
           "value": 1.6,
           "status": "estimate",
           "sources": [
-            "hygonmoark"
+            "hygonmoark",
+            "ihep2026"
           ],
           "note": "服务商规格，待厂商核对。",
           "evidence": {
             "hygonmoark": {
               "zh": "云服务商 BW1000 文档 §2 硬件规格列出显存带宽 1.6 TB/s。",
               "en": "BW1000, §2 hardware specifications: 1.6 TB/s memory bandwidth. Cloud provider listing."
+            },
+            "ihep2026": {
+              "zh": "第 10 页 BW1000 一列为 1.6 TB/s。",
+              "en": "Slide 10 reports 1.6 TB/s for the BW1000."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
         },
         "power": {
           "value": 300,
           "status": "estimate",
           "sources": [
-            "hygonmoark"
+            "hygonmoark",
+            "ihep2026"
           ],
           "note": "约 300 W，典型功耗。",
           "evidence": {
             "hygonmoark": {
               "zh": "云服务商 BW1000 文档 §2 硬件规格列出约 300 W 典型功耗。",
               "en": "BW1000, §2 hardware specifications: typical power approximately 300 W. Cloud provider listing."
+            },
+            "ihep2026": {
+              "zh": "第 10 页 BW1000 一列的功耗约为 300 W。",
+              "en": "Slide 10 lists approximately 300 W for the BW1000."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
+        },
+        "fp16": {
+          "value": 480,
+          "status": "estimate",
+          "sources": [
+            "hygonmoark",
+            "ihep2026"
+          ],
+          "note": "单卡标称 FP16，稠密口径未确认。",
+          "evidence": {
+            "hygonmoark": {
+              "zh": "§2 的 FP16 行为 480 TFLOPS，未说明稀疏性。",
+              "en": "Section 2 lists FP16 at 480 TFLOPS without identifying a sparsity convention."
+            },
+            "ihep2026": {
+              "zh": "第 10 页 BW1000 列也给出 FP16 480 TFLOPS；表中 Sparse 注记位于 A800 列。",
+              "en": "Slide 10 also lists BW1000 FP16 at 480 TFLOPS. The sparse label is in the A800 column."
+            }
+          },
+          "checked_on": "2026-11-29",
+          "density_unconfirmed": true
         }
       },
-      "note": "按模力方舟 BW1000 型号规格记录；服务商给出 FP16 值，未给出 BF16 峰值。",
+      "note": "此条目使用模力方舟的 1.6 TB/s 配置。高能所中标公告中带宽为 1.8 TB/s 的 OAM 配置单独列出。",
       "nickname_scale": {
         "prefix": "BW",
         "number": 1000,
@@ -2431,15 +2618,109 @@
       },
       "withheld": {
         "bf16": {
-          "note": "供应商只对 FP16 给出峰值，BF16 一栏留空。",
+          "note": "模力方舟的 BF16 行为空；另一条 OAM 采购记录给出了 BF16 值。",
           "evidence": {
             "hygonmoark": {
               "zh": "BW1000 文档 §2 的精度表列出 FP16 为 480 TFLOPS，BF16 一栏为横线。",
               "en": "BW1000 §2 precision table: FP16 = 480 TFLOPS; BF16 has a dash."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
+        },
+        "fp8": {
+          "note": "模力方舟未支持此配置原生运行 FP8。",
+          "evidence": {
+            "hygonmoark": {
+              "zh": "§2“重要限制”说明该硬件与软件栈无法直接运行 FP8 量化模型。",
+              "en": "The limitations in §2 state that this hardware/software stack cannot run FP8 models natively."
+            }
+          },
+          "checked_on": "2026-11-29"
         }
+      }
+    },
+    {
+      "id": "bw1000-oam",
+      "name": "BW1000 · X7950H0 OAM",
+      "vendor": "海光",
+      "arch": "DCU",
+      "form": "64 GB OAM",
+      "stack": "DTK",
+      "fields": {
+        "bf16": {
+          "value": 480,
+          "status": "estimate",
+          "sources": [
+            "bwaward"
+          ],
+          "note": "供应商标称 BF16，稠密口径未确认。",
+          "evidence": {
+            "bwaward": {
+              "zh": "主要中标标的第 1 项，X7950H0 的 BW1000 64G OAM 单卡规格列 BF16 480 TFLOPS；未说明稠密或稀疏。",
+              "en": "Award item 1, X7950H0, BW1000 64G OAM: the per-card BF16 rating is 480 TFLOPS. The sparsity convention is unspecified."
+            }
+          },
+          "checked_on": "2026-11-29",
+          "density_unconfirmed": true
+        },
+        "mem": {
+          "value": 64,
+          "status": "estimate",
+          "sources": [
+            "bwaward",
+            "bwfbpic"
+          ],
+          "note": "",
+          "evidence": {
+            "bwaward": {
+              "zh": "标的第 1 项，BW1000 64G OAM 的单卡显存为 64 GB HBM2e。",
+              "en": "Award item 1 specifies 64 GB HBM2e per BW1000 64G OAM card."
+            },
+            "bwfbpic": {
+              "zh": "§6.1 表 2 的 BW1000 实验设备规格同样为 64 GB HBM2e；论文未给出板卡后缀。",
+              "en": "Section 6.1, Table 2 lists 64 GB HBM2e for the BW1000 test device, with no board suffix."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "bw": {
+          "value": 1.8,
+          "status": "estimate",
+          "sources": [
+            "bwaward",
+            "bwfbpic"
+          ],
+          "note": "",
+          "evidence": {
+            "bwaward": {
+              "zh": "标的第 1 项，BW1000 64G OAM 的单卡显存带宽为 1.8 TB/s。",
+              "en": "Award item 1 specifies 1.8 TB/s per BW1000 64G OAM card."
+            },
+            "bwfbpic": {
+              "zh": "§6.1 表 2 的 BW1000 实验设备规格同样为 1.8 TB/s；论文未给出板卡后缀。",
+              "en": "Section 6.1, Table 2 lists 1.8 TB/s for the BW1000 test device, with no board suffix."
+            }
+          },
+          "checked_on": "2026-11-29"
+        }
+      },
+      "withheld": {
+        "link": {
+          "note": "440 GB/s 的范围是两张卡之间，单卡所有链路的合计值和方向未披露。",
+          "evidence": {
+            "bwaward": {
+              "zh": "标的第 1 项列出任意两卡间 440 GB/s，未给出可用于单卡总带宽换算的口径。",
+              "en": "Item 1 specifies 440 GB/s between any pair of cards; it does not define an aggregate across a single card’s links."
+            }
+          },
+          "checked_on": "2026-11-29"
+        }
+      },
+      "note": "此条目对应中标公告所列八卡风冷模组中的单卡规格。两份资料的带宽不同，板卡料号差异未披露。",
+      "nickname_scale": {
+        "prefix": "BW",
+        "number": 1000,
+        "suffix": ""
       }
     },
     {
@@ -2883,47 +3164,242 @@
     {
       "id": "m890",
       "vendor": "平头哥",
-      "name": "真武 M890 · 144 GB",
-      "arch": "PPU",
+      "name": "真武 M890P · 144 GB",
+      "arch": "PPU 1.5",
       "form": "加速卡",
-      "stack": "PPU SDK",
+      "stack": "T-Head SAIL",
       "fields": {
         "mem": {
           "value": 144,
           "status": "official",
           "sources": [
-            "alippu"
+            "alippu",
+            "m890aliyun"
           ],
           "note": "",
           "evidence": {
             "alippu": {
               "zh": "PPU 版本对照表的 M890 列给出每卡显存 96 GB 或 144 GB。此条目对应 144 GB 配置。",
               "en": "PPU version comparison, M890 column, per-card memory: 96 or 144 GB; this entry represents 144 GB."
+            },
+            "m890aliyun": {
+              "zh": "GP9A 实例表将每卡 144 GB 对应到 M890P。",
+              "en": "The GP9A instance table identifies M890P with 144 GB per card."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
         },
         "link": {
           "value": 800,
           "status": "official",
           "sources": [
-            "alippu"
+            "alippu",
+            "m890cluster",
+            "m890arch"
           ],
-          "note": "片间互联；方向未说明。",
+          "note": "",
           "evidence": {
             "alippu": {
-              "zh": "PPU 版本对照表的 M890 列给出片间互联带宽 800 GB/s，未注明方向。",
-              "en": "PPU version comparison, M890 column: 800 GB/s inter-chip bandwidth. Direction unspecified."
+              "zh": "阿里云 PPU 版本表列出 M890 每卡片间互联 800 GB/s；方向见架构手册。",
+              "en": "The PPU versions table lists 800 GB/s per M890 card. The architecture guide defines the direction."
+            },
+            "m890cluster": {
+              "zh": "GP9A 列为 64 张 M890P，Scale-up 合计 51.2 TB/s，即每卡 800 GB/s。",
+              "en": "The GP9A column lists 51.2 TB/s of scale-up bandwidth across 64 M890P cards, or 800 GB/s per card."
+            },
+            "m890arch": {
+              "zh": "§7 的 M890 ICN 口径是 8 个端口，每口双向合计 100 GB/s，单芯片双向合计 800 GB/s。P/L 各自的总数由阿里云实例表核对。",
+              "en": "Section 7 defines the M890 ICN bandwidth convention: eight ports at 100 GB/s bidirectional each give 800 GB/s bidirectional per chip. The cloud instance table supplies the P/L totals."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
+        },
+        "fp8": {
+          "value": 830.7,
+          "status": "estimate",
+          "sources": [
+            "m890gemm",
+            "m890board",
+            "m890attrs"
+          ],
+          "note": "39 CU、1.3 GHz 条件值；厂商开发文章未标 P/L 后缀。",
+          "evidence": {
+            "m890gemm": {
+              "zh": "§2.3 给出稠密 FP8 blockwise GEMM 屋顶线所用理论峰值 830.7 TFLOPS，时钟 1.3 GHz；§3 的设备为 39 CU。",
+              "en": "Section 2.3 uses 830.7 TFLOPS as the theoretical FP8 roof for blockwise dense GEMM at 1.3 GHz; §3 identifies 39 CUs."
+            },
+            "m890board": {
+              "zh": "该实验目录的说明将第 4 号设备标为 ZW-M890P。与厂商技术文中同配置设备的对应关系是本目录的推断。",
+              "en": "The run README identifies device 4 as ZW-M890P. Matching it to the configuration in the T-Head article is a catalog inference."
+            },
+            "m890attrs": {
+              "zh": "同次实机记录给出 39 CU、时钟属性 1,300,000 kHz、显存 154,618,822,656 字节（144 GiB）。",
+              "en": "The device attributes from the same run list 39 CUs, a clock rate of 1,300,000 kHz and 154,618,822,656 bytes of memory (144 GiB)."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "bf16": {
+          "value": 415.3,
+          "status": "estimate",
+          "sources": [
+            "m890gemm",
+            "m890tfu",
+            "m890board",
+            "m890attrs",
+            "m890mma"
+          ],
+          "note": "39 CU、1.3 GHz 条件值；厂商开发文章未标 P/L 后缀。",
+          "evidence": {
+            "m890gemm": {
+              "zh": "§3.1 普通 BF16 GEMM 给出 M/N/K=7488/5120/5120、1108.7 µs、TFU=85.26%。以 2MNK/(耗时×0.8526) 还原约 415.3 TFLOPS 的理论分母，实测约 354.1 TFLOPS。",
+              "en": "Section 3.1 reports M/N/K=7488/5120/5120, 1108.7 µs and 85.26% TFU for BF16 GEMM. The implied peak is 2MNK/(time × 0.8526) ≈ 415.3 TFLOPS; achieved throughput is about 354.1 TFLOPS."
+            },
+            "m890tfu": {
+              "zh": "§5.5 定义 TFU 为算法 FLOPs ÷（实测秒数 × 测试频率下的 BF16 峰值）。",
+              "en": "Section 5.5 defines TFU as algorithm FLOPs divided by elapsed seconds and the BF16 peak at the test clock."
+            },
+            "m890board": {
+              "zh": "该实验目录的说明将第 4 号设备标为 ZW-M890P。与厂商技术文中同配置设备的对应关系是本目录的推断。",
+              "en": "The run README identifies device 4 as ZW-M890P. Matching it to the configuration in the T-Head article is a catalog inference."
+            },
+            "m890attrs": {
+              "zh": "同次实机记录给出 39 CU、时钟属性 1,300,000 kHz、显存 154,618,822,656 字节（144 GiB）。",
+              "en": "The device attributes from the same run list 39 CUs, a clock rate of 1,300,000 kHz and 154,618,822,656 bytes of memory (144 GiB)."
+            },
+            "m890mma": {
+              "zh": "§5.3 的 BF16 MMA 发射率为每管线每周期 512 MAC；39 CU × 8 管线/CU × 512 × 2 FLOP/MAC × 1.3 GHz ≈ 415.3 TFLOPS。",
+              "en": "Section 5.3 gives 512 BF16 MACs per cycle per pipe. At the clock and topology in the blockwise GEMM article: 39 × 8 × 512 × 2 FLOPs/MAC × 1.3 GHz ≈ 415.3 TFLOPS."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "power": {
+          "value": 400,
+          "status": "estimate",
+          "sources": [
+            "m890field"
+          ],
+          "note": "展会口述，未定义功耗条件。",
+          "evidence": {
+            "m890field": {
+              "zh": "现场采访表同列 144 GB 与 400 W。作者将功耗归于口述，未给出 TDP、典型值或实测负载定义。",
+              "en": "The interview table lists 144 GB and 400 W. The author attributes power to a conversation; TDP, typical power and workload are unspecified."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "fp16": {
+          "value": 415.3,
+          "status": "estimate",
+          "sources": [
+            "m890gemm",
+            "m890tfu",
+            "m890board",
+            "m890attrs",
+            "m890mma",
+            "m890arch",
+            "m890benchfp16"
+          ],
+          "note": "39 CU、1.3 GHz 条件值；厂商开发文章未标 P/L 后缀。",
+          "evidence": {
+            "m890gemm": {
+              "zh": "§3.1 普通 BF16 GEMM 给出 M/N/K=7488/5120/5120、1108.7 µs、TFU=85.26%。以 2MNK/(耗时×0.8526) 还原约 415.3 TFLOPS 的理论分母，实测约 354.1 TFLOPS。",
+              "en": "Section 3.1 reports M/N/K=7488/5120/5120, 1108.7 µs and 85.26% TFU for BF16 GEMM. The implied peak is 2MNK/(time × 0.8526) ≈ 415.3 TFLOPS; achieved throughput is about 354.1 TFLOPS."
+            },
+            "m890tfu": {
+              "zh": "§5.5 定义 TFU 为算法 FLOPs ÷（实测秒数 × 测试频率下的 BF16 峰值）。",
+              "en": "Section 5.5 defines TFU as algorithm FLOPs divided by elapsed seconds and the BF16 peak at the test clock."
+            },
+            "m890board": {
+              "zh": "该实验目录的说明将第 4 号设备标为 ZW-M890P。与厂商技术文中同配置设备的对应关系是本目录的推断。",
+              "en": "The run README identifies device 4 as ZW-M890P. Matching it to the configuration in the T-Head article is a catalog inference."
+            },
+            "m890attrs": {
+              "zh": "同次实机记录给出 39 CU、时钟属性 1,300,000 kHz、显存 154,618,822,656 字节（144 GiB）。",
+              "en": "The device attributes from the same run list 39 CUs, a clock rate of 1,300,000 kHz and 154,618,822,656 bytes of memory (144 GiB)."
+            },
+            "m890mma": {
+              "zh": "§5.3 的 BF16 MMA 发射率为每管线每周期 512 MAC；39 CU × 8 管线/CU × 512 × 2 FLOP/MAC × 1.3 GHz ≈ 415.3 TFLOPS。",
+              "en": "Section 5.3 gives 512 BF16 MACs per cycle per pipe. At the clock and topology in the blockwise GEMM article: 39 × 8 × 512 × 2 FLOPs/MAC × 1.3 GHz ≈ 415.3 TFLOPS."
+            },
+            "m890arch": {
+              "zh": "§4（第 12 页）列出 FP16 与 BF16 输入时，相对 FP32 VALU 的 Tensor 算力比同为 32:1。由此采用同配置 BF16 的指令峰值约 415.3 TFLOPS。",
+              "en": "Section 4 (p. 12) gives the same 32:1 tensor-to-FP32-VALU throughput ratio for FP16 and BF16 inputs. Thus the calculated BF16 instruction ceiling of about 415.3 TFLOPS also applies to FP16 in this configuration."
+            },
+            "m890benchfp16": {
+              "zh": "同型号独立测试的 FP16 MMA 实测 369.066 TFLOPS，作为量级对照。",
+              "en": "An independent FP16 MMA run achieved 369.066 TFLOPS on the identified model; this is a measured comparison."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "fp4": {
+          "value": 1661.3,
+          "status": "estimate",
+          "sources": [
+            "m890gemm",
+            "m890board",
+            "m890attrs",
+            "m890mma",
+            "m890w4a8",
+            "m890benchfp4"
+          ],
+          "note": "39 CU、1.3 GHz 条件值；厂商开发文章未标 P/L 后缀。",
+          "evidence": {
+            "m890gemm": {
+              "zh": "§2.2、§3 和 §3.3 合计为 39 CU，每 CU 8 个 WE，每 WE 一条 Tensor 管线，建模时钟为 1.3 GHz。",
+              "en": "Sections 2.2, 3 and 3.3 identify 39 CUs, eight WEs per CU and one tensor pipe per WE. The roofline uses 1.3 GHz."
+            },
+            "m890board": {
+              "zh": "该实验目录的说明将第 4 号设备标为 ZW-M890P。与厂商技术文中同配置设备的对应关系是本目录的推断。",
+              "en": "The run README identifies device 4 as ZW-M890P. Matching it to the configuration in the T-Head article is a catalog inference."
+            },
+            "m890attrs": {
+              "zh": "同次实机记录给出 39 CU、时钟属性 1,300,000 kHz、显存 154,618,822,656 字节（144 GiB）。",
+              "en": "The device attributes from the same run list 39 CUs, a clock rate of 1,300,000 kHz and 154,618,822,656 bytes of memory (144 GiB)."
+            },
+            "m890mma": {
+              "zh": "§5.3 给出 FP4 MMA 每管线每周期 2,048 MAC。按稠密 MMA 指令吞吐折算：39 × 8 × 2,048 × 2 FLOP/MAC × 1.3 GHz ≈ 1,661.3 TFLOPS。",
+              "en": "Section 5.3 gives 2,048 FP4 MACs per cycle per pipe. The dense MMA instruction ceiling is 39 × 8 × 2,048 × 2 FLOPs/MAC × 1.3 GHz ≈ 1,661.3 TFLOPS."
+            },
+            "m890w4a8": {
+              "zh": "§2–4 说明 M890 的 FP4 MMA 与 W4A8 运算路径。换算仅取 FP4 MMA 指令上界，未计入分组缩放、访存或转换。",
+              "en": "Sections 2–4 describe M890 FP4 MMA and the W4A8 execution path. This estimate covers FP4 MMA issue alone and excludes group scaling, memory traffic and conversions."
+            },
+            "m890benchfp4": {
+              "zh": "点名 M890P 的 4096³ 稠密 MXFP4 内核实测 836.667 TFLOPS，供对照。",
+              "en": "The identified M890P achieved 836.667 TFLOPS in a 4096³ dense MXFP4 kernel. This is an observed rate for that kernel."
+            }
+          },
+          "checked_on": "2026-11-29"
         }
       },
-      "note": "按阿里云逐卡规格；厂商未披露各精度矩阵峰值。",
+      "note": "张量峰值估计对应 39 CU、1.3 GHz；P 后缀由独立实机记录交叉匹配，FP4 为 MMA 指令上界。",
       "nickname_scale": {
         "prefix": "M",
         "number": 890,
         "suffix": ""
+      },
+      "withheld": {
+        "bw": {
+          "note": "厂商资料披露的片间互联与片内 fabric 带宽不能作为 HBM 带宽。",
+          "evidence": {
+            "m890cluster": {
+              "zh": "实例表将 51.2 TB/s 标为 64 卡 scale-up 互联，未列每卡显存带宽。",
+              "en": "The instance table labels 51.2 TB/s as scale-up bandwidth across 64 cards and gives no per-card memory bandwidth."
+            },
+            "m890gemm": {
+              "zh": "§2.3 的 2.6624 TB/s 是 1.3 GHz 配置的片内 fabric 单向读模型值，作者只在屋顶线模型中令 DRAM 与其共用带宽。",
+              "en": "The 2.6624 TB/s in §2.3 models one-way on-chip fabric reads at 1.3 GHz. The roofline assumes the same ceiling for DRAM rather than specifying the board’s HBM rate."
+            },
+            "m890board": {
+              "zh": "实机测试使用 16 GiB 工作集，报告 DRAM 单向读取约 2.118 TB/s；该值是实测读取吞吐。",
+              "en": "With a 16 GiB working set, the benchmark reports roughly 2.118 TB/s of measured one-way DRAM reads."
+            }
+          },
+          "checked_on": "2026-11-29"
+        }
       }
     },
     {
@@ -3106,43 +3582,114 @@
     {
       "id": "m890-96",
       "vendor": "平头哥",
-      "name": "真武 M890 · 96 GB",
-      "arch": "PPU",
+      "name": "真武 M890L · 96 GB",
+      "arch": "PPU 1.5",
       "form": "加速卡",
-      "stack": "PPU SDK",
+      "stack": "T-Head SAIL",
       "fields": {
         "mem": {
           "value": 96,
           "status": "official",
           "sources": [
-            "alippu"
+            "alippu",
+            "m890aliyun"
           ],
           "note": "",
           "evidence": {
             "alippu": {
               "zh": "PPU 版本对照表的 M890 列给出每卡显存 96 GB 或 144 GB。此条目对应 96 GB 配置。",
               "en": "PPU version comparison, M890 column, per-card memory: 96 or 144 GB; this entry represents 96 GB."
+            },
+            "m890aliyun": {
+              "zh": "GP9AS 实例表将每卡 96 GB 对应到 M890L。",
+              "en": "The GP9AS instance table identifies M890L with 96 GB per card."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
         },
         "link": {
           "value": 800,
           "status": "official",
           "sources": [
-            "alippu"
+            "alippu",
+            "m890cluster",
+            "m890arch"
           ],
-          "note": "片间互联；方向未说明。",
+          "note": "",
           "evidence": {
             "alippu": {
-              "zh": "PPU 版本对照表的 M890 列给出片间互联带宽 800 GB/s，未注明方向。",
-              "en": "PPU version comparison, M890 column: 800 GB/s inter-chip bandwidth. Direction unspecified."
+              "zh": "阿里云 PPU 版本表列出 M890 每卡片间互联 800 GB/s；方向见架构手册。",
+              "en": "The PPU versions table lists 800 GB/s per M890 card. The architecture guide defines the direction."
+            },
+            "m890cluster": {
+              "zh": "GP9AS 列为 64 张 M890L，Scale-up 合计 51.2 TB/s，即每卡 800 GB/s。",
+              "en": "The GP9AS column lists 51.2 TB/s of scale-up bandwidth across 64 M890L cards, or 800 GB/s per card."
+            },
+            "m890arch": {
+              "zh": "§7 的 M890 ICN 口径是 8 个端口，每口双向合计 100 GB/s，单芯片双向合计 800 GB/s。P/L 各自的总数由阿里云实例表核对。",
+              "en": "Section 7 defines the M890 ICN bandwidth convention: eight ports at 100 GB/s bidirectional each give 800 GB/s bidirectional per chip. The cloud instance table supplies the P/L totals."
             }
           },
-          "checked_on": "2026-11-28"
+          "checked_on": "2026-11-29"
         }
       },
-      "note": "按阿里云逐卡规格；厂商未披露各精度矩阵峰值。"
+      "note": "阿里云确认此配置的显存与互联；缺少可把逐精度理论峰值对应到 L 版的芯片配置。",
+      "withheld": {
+        "fp16": {
+          "note": "已确认支持此格式，L 版的单卡理论峰值待核。",
+          "evidence": {
+            "m890cluster": {
+              "zh": "GP9AS 的支持精度包括 FP16；表中没有稠密峰值或此型号的 CU 数和频率。",
+              "en": "GP9AS lists FP16 support without a dense peak, CU count or clock for this variant."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "bf16": {
+          "note": "已确认支持此格式，L 版的单卡理论峰值待核。",
+          "evidence": {
+            "m890cluster": {
+              "zh": "GP9AS 的支持精度包括 BF16；表中没有稠密峰值或此型号的 CU 数和频率。",
+              "en": "GP9AS lists BF16 support without a dense peak, CU count or clock for this variant."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "fp8": {
+          "note": "已确认支持此格式，L 版的单卡理论峰值待核。",
+          "evidence": {
+            "m890cluster": {
+              "zh": "GP9AS 的支持精度包括 FP8；表中没有稠密峰值或此型号的 CU 数和频率。",
+              "en": "GP9AS lists FP8 support without a dense peak, CU count or clock for this variant."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "fp4": {
+          "note": "已确认支持此格式，L 版的单卡理论峰值待核。",
+          "evidence": {
+            "m890cluster": {
+              "zh": "GP9AS 的支持精度包括 MXFP4；表中没有稠密峰值或此型号的 CU 数和频率。",
+              "en": "GP9AS lists MXFP4 support without a dense peak, CU count or clock for this variant."
+            }
+          },
+          "checked_on": "2026-11-29"
+        },
+        "bw": {
+          "note": "厂商资料披露的片间互联与片内 fabric 带宽不能作为 HBM 带宽。",
+          "evidence": {
+            "m890cluster": {
+              "zh": "实例表将 51.2 TB/s 标为 64 卡 scale-up 互联，未列每卡显存带宽。",
+              "en": "The instance table labels 51.2 TB/s as scale-up bandwidth across 64 cards and gives no per-card memory bandwidth."
+            },
+            "m890gemm": {
+              "zh": "§2.3 的 2.6624 TB/s 是 1.3 GHz 配置的片内 fabric 单向读模型值，作者只在屋顶线模型中令 DRAM 与其共用带宽。",
+              "en": "The 2.6624 TB/s in §2.3 models one-way on-chip fabric reads at 1.3 GHz. The roofline assumes the same ceiling for DRAM rather than specifying the board’s HBM rate."
+            }
+          },
+          "checked_on": "2026-11-29"
+        }
+      }
     },
     {
       "id": "v900",

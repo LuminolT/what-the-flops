@@ -24,7 +24,7 @@ Use Conventional Commits and tag releases as `vMAJOR.MINOR.PATCH`. During 0.x de
 
 ## Features
 
-- A catalog of 34 accelerator configurations from 9 vendors covering BF16, FP8, FP4, memory, bandwidth, interconnect and reported power.
+- A catalog of 35 accelerator configurations from 9 vendors covering BF16, FP16, FP8, FP4, memory, bandwidth, interconnect and reported power.
 - Fictional per-card aliases, multi-card equivalence, nearest matches, and custom tiers.
 - Roofline estimates; searchable specifications, field-level sources and JSON export.
 - English and Simplified Chinese, with live switching that keeps current selections. The calculator opens in English on the first visit and remembers your language and theme when browser storage is available.
@@ -43,12 +43,12 @@ The result is a fictional alias, not a real SKU, a product tier, or a claim of e
 
 ## Data conventions and limitations
 
-- Matrix throughput is dense TFLOPS, with sparsity normalized only when the convention is known. FP4 formats may differ. Missing values never count as zero.
+- FP16 and BF16 use separate inputs. Tensor comparisons use dense TFLOPS when available. A star marks a reported peak whose sparsity is unknown. Strict mode excludes these estimates. FP4 formats may differ. Missing values never count as zero.
 - `official`, `derived`, and `estimate` indicate source status. Strict mode excludes estimates.
 - Memory capacity is in GB, bandwidth in TB/s, interconnect in GB/s, and board power in W. Reported link topology and direction can differ. Summing multi-card specs does not imply linear application scaling or single-card memory access.
 - Roofline is an ideal upper bound: `min(peak TFLOPS, bandwidth TB/s × FLOP/byte)`. It does not predict tokens/s or account for kernel efficiency, interconnect or precision conversion.
 - B300 uses nominal physical memory (288 GB); HGX documentation also lists 270 GB. RTX PRO 6000 refers to Server Edition, not PRO 6000D. The FP4 source identifies sparsity for this SKU. BF16 and FP8 dense conversions remain estimates.
-- Open **Sources for this calculation** to inspect both per-card inputs, or select a number in the matrix or catalog. Each numeric field lists the source document, table or section, original value or derivation, evidence status, and review date. Conflicting or incompatible inputs can have a linked explanation under `withheld`. JSON export includes the same evidence. The [2026-11-28 audit](docs/data-audit-2026-11-28.md) summarizes corrections and open questions.
+- Open **Sources for this calculation** to inspect both per-card inputs, or select a number in the matrix or catalog. Each numeric field lists the source document, table or section, original value or derivation, evidence status, and review date. Conflicting or incompatible inputs can have a linked explanation under `withheld`. JSON export includes the same evidence. See the [catalog audit](docs/data-audit-2026-11-28.md) and the [S5000, BW1000 and M890 follow-up](docs/data-audit-2026-11-29.md).
 
 ## Source layout
 

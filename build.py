@@ -7,7 +7,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-METRICS = {"bf16", "fp8", "fp4", "mem", "bw", "link", "power"}
+TENSOR_METRICS = {"bf16", "fp16", "fp8", "fp4"}
+METRICS = TENSOR_METRICS | {"mem", "bw", "link", "power"}
 
 
 def validate_evidence(record, sources, as_of, location):
@@ -53,6 +54,10 @@ def validate(data):
                 raise ValueError(f"{location}: expected a finite positive number")
             if field["status"] not in {"official", "derived", "estimate"}:
                 raise ValueError(f"{location}: unknown evidence status")
+            if "density_unconfirmed" in field:
+                flag = field["density_unconfirmed"]
+                if type(flag) is not bool or (flag and (metric not in TENSOR_METRICS or field["status"] != "estimate")):
+                    raise ValueError(f"{location}: density_unconfirmed must be a boolean and may only flag a tensor estimate")
             refs = field.get("sources", [])
             evidence = field.get("evidence", {})
             if not refs or len(refs) != len(set(refs)) or set(refs) != set(evidence):
@@ -74,6 +79,7 @@ def build():
         "{{VERSION}}": escape(data["version"]),
         "{{AS_OF}}": escape(data["as_of"]),
         "{{CARD_COUNT}}": str(len(data["cards"])),
+        "{{METRIC_COUNT}}": f"{len(METRICS):02d}",
         "{{VENDOR_COUNT}}": f"{len({card['vendor'] for card in data['cards']}):02d}",
         "/*__CSS__*/": (src / "style.css").read_text(encoding="utf-8"),
         "/*__I18N__*/": (src / "i18n.js").read_text(encoding="utf-8"),
