@@ -197,9 +197,12 @@ const EN = {
   "Alibaba Cloud · 真武 PPU 的版本": "Alibaba Cloud · Zhenwu PPU versions",
   "摩尔线程 · 2025 年年度报告摘要": "Moore Threads · 2025 annual report summary"
 };
-let lang='zh';
-try {lang=localStorage.getItem('wtf-lang')|| (navigator.language.toLowerCase().startsWith('zh')?'zh':'en')} catch {lang=navigator.language.toLowerCase().startsWith('zh')?'zh':'en'}
-if(!['zh','en'].includes(lang))lang='zh';
+let lang = 'en';
+try {
+ if (localStorage.getItem('wtf-lang') === 'zh') lang = 'zh';
+} catch {
+ // Keep the default when the browser disables storage for local files.
+}
 const L=(zh,en)=>lang==='en'?en:zh;
 function loc(value) {
  if (value && typeof value === 'object') return value[lang];

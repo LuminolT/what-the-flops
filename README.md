@@ -1,8 +1,8 @@
 # what-the-flops
 
-**What the FLOPS?! / 你算什么东西？**
+**What the FLOPS?!**
 
-[简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md)
 
 Forget the marketing name. Show me what you can compute. Different metric, different identity.
 
@@ -27,7 +27,7 @@ Use Conventional Commits and tag releases as `vMAJOR.MINOR.PATCH`. During 0.x de
 - A catalog of 34 accelerator configurations from 9 vendors covering BF16, FP8, FP4, memory, bandwidth, interconnect and reported power.
 - Fictional per-card aliases, multi-card equivalence, nearest matches, and custom tiers.
 - Roofline estimates; searchable specifications, field-level sources and JSON export.
-- English and Simplified Chinese, with live switching that keeps current selections. Browser language determines the initial locale; language and theme preferences are saved where browser storage is available.
+- English and Simplified Chinese, with live switching that keeps current selections. The calculator opens in English on the first visit and remembers your language and theme when browser storage is available.
 - Responsive, touch-friendly layouts. The metric matrix and catalog reflow into readable cards on narrow screens.
 
 ## How the roast works
@@ -70,3 +70,7 @@ The result is a fictional alias, not a real SKU, a product tier, or a claim of e
 ## Roadmap
 
 Normalize field-level evidence and measurement conventions, add reproducible GEMM / AllReduce / AllGather benchmarks, and maintain model-specific prefill and decode results separately from theoretical specs. Community contributions should include primary sources or reproducible measurements.
+
+## 中文简介
+
+What the FLOPS 是一个可离线使用的 AI 加速卡规格换算器。打开 `index.html`，点击右上角的「中文」，即可比较不同卡型的理论算力、显存和带宽，并查看每项数值的来源。[完整中文说明](README.zh-CN.md)
