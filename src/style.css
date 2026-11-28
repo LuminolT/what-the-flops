@@ -38,3 +38,26 @@ html[lang=en] .hero h1{letter-spacing:-2.2px}html[lang=en] .hero p{max-width:620
 }
 @media(max-width:360px){.brand b{font-size:16px}.logo{width:32px;height:32px}.brand small{font-size:7px}.header-controls{gap:4px}.language button{padding:4px 5px;min-width:29px}.hero h1{font-size:33px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.chip-art{width:114px}.bar-label{flex-wrap:wrap}.catalog-tools{grid-template-columns:1fr}.catalog-tools #search{grid-column:1}.nickname-title{font-size:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+
+.comparison-evidence {
+ margin-top: 14px;
+ border-top: 1px solid var(--border);
+ padding-top: 12px;
+ font-size: 13px;
+}
+.comparison-evidence summary { width: fit-content; color: var(--accent); cursor: pointer; }
+#comparisonEvidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+#comparisonEvidence h4 { margin: 14px 0 0; }
+#comparisonEvidence .detail-row { border: 0; }
+.evidence-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.evidence-list li { border-left: 2px solid var(--border); padding-left: 10px; margin: 8px 0; overflow-wrap: anywhere; }
+.evidence-list li div, .detail-row .evidence-meta { color: var(--muted); }
+.evidence-list a { display: inline; font-size: inherit; }
+button.spec-source {
+ padding: 3px 0; margin: 0; border: 0; border-radius: 2px; background: transparent; color: inherit;
+ font: inherit; text-decoration: underline dotted var(--muted); text-underline-offset: 3px;
+}
+button.spec-source:hover, button.spec-source:focus-visible { color: var(--accent); }
+@media(max-width: 600px) {
+ #comparisonEvidence { grid-template-columns: 1fr; gap: 0; }
+}

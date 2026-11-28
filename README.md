@@ -6,7 +6,7 @@
 
 Forget the marketing name. Show me what you can compute. Different metric, different identity.
 
-An open, bilingual accelerator equivalence calculator with a deliberately unserious naming system. Compare theoretical specifications across vendors and generations, then invent a virtual SKU. RTX PRO 6000 vs. B300 on the demo's FP4 figures? **That's a B40!**
+An open, bilingual accelerator equivalence calculator with a deliberately unserious naming system. Compare theoretical specifications across vendors and generations, then invent a virtual SKU. RTX PRO 6000 vs. B300 on the FP4 figures used here? **That's a B40!**
 
 ## Run locally
 
@@ -24,7 +24,7 @@ Use Conventional Commits and tag releases as `vMAJOR.MINOR.PATCH`. During 0.x de
 
 ## Features
 
-- 23 accelerator models from 8 vendors; compare BF16, FP8, FP4, memory, bandwidth, interconnect and reported power.
+- A catalog of 34 accelerator configurations from 9 vendors covering BF16, FP8, FP4, memory, bandwidth, interconnect and reported power.
 - Fictional per-card aliases, multi-card equivalence, nearest matches, and custom tiers.
 - Roofline estimates; searchable specifications, field-level sources and JSON export.
 - English and Simplified Chinese, with live switching that keeps current selections. Browser language determines the initial locale; language and theme preferences are saved where browser storage is available.
@@ -32,11 +32,11 @@ Use Conventional Commits and tag releases as `vMAJOR.MINOR.PATCH`. During 0.x de
 
 ## How the roast works
 
-The reference card's model number is an arbitrary linear scale. Multiply it by the per-card ratio for a chosen metric and round it based on the scale of the reference number. Prefixes and suffixes are retained. For example, with the inherited demo values:
+The reference card's model number is an arbitrary linear scale. Multiply it by the per-card ratio for a chosen metric and round it based on the scale of the reference number. Prefixes and suffixes are retained. For example, with the per-card dense FP4 values:
 
 ```text
-RTX PRO 6000 / B300 (FP4) = 2,000 / 13,500 ≈ 0.148
-300 × 0.148 ≈ 44.44 → B40
+RTX PRO 6000 / B300 (FP4) = 1,876.5 / 13,500 = 0.139
+300 × 0.139 = 41.7 → B40
 ```
 
 The result is a fictional alias, not a real SKU, a product tier, or a claim of equal application performance. Power does not generate a performance alias. Multi-card ratios are calculated separately.
@@ -47,8 +47,8 @@ The result is a fictional alias, not a real SKU, a product tier, or a claim of e
 - `official`, `derived`, and `estimate` indicate source status. Strict mode excludes estimates.
 - Memory capacity is in GB, bandwidth in TB/s, interconnect in GB/s, and board power in W. Reported link topology and direction can differ. Summing multi-card specs does not imply linear application scaling or single-card memory access.
 - Roofline is an ideal upper bound: `min(peak TFLOPS, bandwidth TB/s × FLOP/byte)`. It does not predict tokens/s or account for kernel efficiency, interconnect or precision conversion.
-- B300 uses nominal physical memory (288 GB); HGX documentation also lists 270 GB. RTX PRO 6000 refers to Server Edition, not PRO 6000D. Server Edition sparse/dense conversion remains provisional.
-- The initial release (v0.1.0) uses the 2026-11-28 demo data snapshot. The hardware figures have not been independently reverified for this release. Some domestic accelerator specifications are unverified or absent. This is not a production procurement or SLA database.
+- B300 uses nominal physical memory (288 GB); HGX documentation also lists 270 GB. RTX PRO 6000 refers to Server Edition, not PRO 6000D. The FP4 source identifies sparsity for this SKU. BF16 and FP8 dense conversions remain estimates.
+- Open **Sources for this calculation** to inspect both per-card inputs, or select a number in the matrix or catalog. Each numeric field lists the source document, table or section, original value or derivation, evidence status, and review date. Conflicting or incompatible inputs can have a linked explanation under `withheld`. JSON export includes the same evidence. The [2026-11-28 audit](docs/data-audit-2026-11-28.md) summarizes corrections and open questions.
 
 ## Source layout
 
