@@ -2,6 +2,8 @@
 
 [English](README.md) · 简体中文
 
+[打开在线计算器](https://luminolt.cn/what-the-flops/)
+
 一个跨厂商、跨代、跨卡型的 AI 加速卡规格比较器。可离线比较 9 家厂商的 35 种加速卡配置，按单卡规格换算。
 
 ## 使用

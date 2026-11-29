@@ -4,6 +4,8 @@
 
 English · [简体中文](README.zh-CN.md)
 
+[Open the online calculator](https://luminolt.cn/what-the-flops/)
+
 Forget the marketing name. Show me what you can compute. Different metric, different identity.
 
 An open, bilingual accelerator equivalence calculator with a deliberately unserious naming system. Compare theoretical specifications across vendors and generations, then invent a virtual SKU. RTX PRO 6000 vs. B300 on the FP4 figures used here? **That's a B40!**
