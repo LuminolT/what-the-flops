@@ -1,0 +1,171 @@
+<section id="cost" class="cost" aria-labelledby="cost-title">
+  <div class="section-head"><h2 id="cost-title">推理服务利润估算</h2><a class="cost-jump" href="#cost-results">查看收益结果</a></div>
+  <div class="cost-layout">
+    <div class="cost-controls panel">
+      <fieldset class="cost-group">
+        <legend>模型与售价</legend>
+        <div class="cost-field">
+          <label for="cost-model">模型价格档位</label>
+          <select id="cost-model" aria-describedby="cost-price-source"></select>
+          <p class="cost-note" id="cost-price-source"></p>
+        </div>
+        <div class="cost-pricing-head">
+          <span>每百万 Token 参考单价（元）</span>
+          <label class="cost-percent" for="cost-discount">折扣率
+            <input id="cost-discount" type="number" min="0" step="any" value="100" required aria-describedby="cost-discount-note">
+            <span>%</span>
+          </label>
+        </div>
+        <div class="cost-fields cost-rates">
+          <div class="cost-field">
+            <label for="cost-cached-rate">缓存命中输入</label>
+            <input id="cost-cached-rate" type="number" min="0" step="any" value="0.5" required>
+            <small>成交价 <output id="cost-cached-selling" for="cost-cached-rate cost-discount">—</output></small>
+          </div>
+          <div class="cost-field">
+            <label for="cost-uncached-rate">未缓存输入</label>
+            <input id="cost-uncached-rate" type="number" min="0" step="any" value="2" required>
+            <small>成交价 <output id="cost-uncached-selling" for="cost-uncached-rate cost-discount">—</output></small>
+          </div>
+          <div class="cost-field">
+            <label for="cost-output-rate">输出</label>
+            <input id="cost-output-rate" type="number" min="0" step="any" value="8" required>
+            <small>成交价 <output id="cost-output-selling" for="cost-output-rate cost-discount">—</output></small>
+          </div>
+        </div>
+        <p id="cost-discount-note" class="cost-note">80% 为八折，100% 为原价，200% 为两倍价。</p>
+        <details id="cost-price-catalog" class="cost-catalog">
+          <summary>查看官网价格表</summary>
+          <div class="cost-table-scroll" tabindex="0" role="region" aria-label="模型价格表">
+            <table>
+              <caption>官网单价（元 / 百万 Token）</caption>
+              <thead><tr><th scope="col">模型 / 档位</th><th scope="col">缓存命中输入</th><th scope="col">未缓存输入</th><th scope="col">输出</th><th scope="col">适用范围与来源</th></tr></thead>
+              <tbody id="cost-price-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </fieldset>
+
+      <fieldset class="cost-group">
+        <legend>吞吐与负载</legend>
+        <div class="cost-fields">
+          <div class="cost-field">
+            <label for="cost-topology">吞吐来源</label>
+            <select id="cost-topology"><option value="cluster">整个集群</option><option value="pd">P/D 分离（每台机器）</option></select>
+          </div>
+          <div class="cost-field">
+            <label for="cost-unit">吞吐单位</label>
+            <select id="cost-unit"><option value="tps">TPS（Token / 秒）</option><option value="tpm">TPM（Token / 分钟）</option></select>
+          </div>
+        </div>
+        <p id="cost-throughput-scope" class="cost-note"></p>
+        <div class="cost-field">
+          <label for="cost-mode">输入吞吐的填法</label>
+          <select id="cost-mode">
+            <option value="compute">用纯 Compute 吞吐和命中率推算总输入</option>
+            <option value="direct">分别填写命中和未命中吞吐</option>
+            <option value="hit">已知总输入，按命中率拆分</option>
+          </select>
+        </div>
+        <div id="cost-direct" class="cost-fields" hidden>
+          <div class="cost-field"><label for="cost-cached-tps">缓存命中输入 <small><span data-cost-unit>TPS</span></small></label><input id="cost-cached-tps" type="number" min="0" step="any" value="600" required></div>
+          <div class="cost-field"><label for="cost-uncached-tps">未缓存输入 <small><span data-cost-unit>TPS</span></small></label><input id="cost-uncached-tps" type="number" min="0" step="any" value="400" required></div>
+        </div>
+        <div id="cost-estimate" class="cost-fields">
+          <div class="cost-field" id="cost-compute"><label for="cost-compute-tps">纯 Compute 输入吞吐 <small><span data-cost-unit>TPS</span></small></label><input id="cost-compute-tps" type="number" min="0" step="any" value="400" required aria-describedby="cost-compute-note cost-input-summary"></div>
+          <div class="cost-field" id="cost-hit" hidden><label for="cost-total-tps">总输入吞吐 <small><span data-cost-unit>TPS</span></small></label><input id="cost-total-tps" type="number" min="0" step="any" value="1000" required></div>
+          <div class="cost-field"><label for="cost-hit-rate">输入 Token 缓存命中率 <small>%</small></label><input id="cost-hit-rate" type="number" min="0" max="100" step="any" value="60" required aria-describedby="cost-input-summary"></div>
+        </div>
+        <p id="cost-compute-note" class="cost-note">填写实际需要 Prefill 计算的未命中输入吞吐。假设命中部分无额外计算开销，仍按缓存命中单价计费。</p>
+        <p id="cost-input-summary" class="cost-note" aria-live="polite"></p>
+        <div class="cost-fields">
+          <div class="cost-field"><label for="cost-output-tps">输出吞吐 <small><span data-cost-unit>TPS</span></small></label><input id="cost-output-tps" type="number" min="0" step="any" value="100" required></div>
+          <div class="cost-field"><label for="cost-utilization">繁忙时段占比 <small>%</small></label><input id="cost-utilization" type="number" min="0" max="100" step="any" value="50" required></div>
+        </div>
+        <p class="cost-note">填写繁忙时段内可同时达到的输入与输出吞吐。</p>
+      </fieldset>
+
+      <fieldset class="cost-group">
+        <legend>机器租金</legend>
+        <div id="cost-cluster-fields">
+          <div class="cost-rent-modes" role="group" aria-label="集群租金填写方式">
+            <label><input id="cost-rent-total-mode" type="radio" name="cluster-rent-mode" value="total" checked>整集群总价</label>
+            <label><input id="cost-rent-node-mode" type="radio" name="cluster-rent-mode" value="node">单台租金 × 台数</label>
+          </div>
+          <div class="cost-field" id="cost-total-rent-fields">
+            <label for="cost-cluster-rent">整集群租金</label>
+            <div class="cost-rent-quote">
+              <input id="cost-cluster-rent" type="number" min="0" step="any" value="12" required>
+              <select id="cost-cluster-rent-period" data-rent-for="cluster-rent" aria-label="整集群租金的报价周期" aria-describedby="cost-rent-note">
+                <option value="hour">元 / 小时</option><option value="day">元 / 天</option><option value="month">元 / 月</option>
+              </select>
+            </div>
+          </div>
+          <div id="cost-node-rent-fields" hidden>
+            <div class="cost-fields cost-machine-quotes">
+              <div class="cost-field">
+                <label for="cost-cluster-count">机器台数</label>
+                <input id="cost-cluster-count" type="number" min="1" step="1" value="1" required>
+              </div>
+              <div class="cost-field">
+                <label for="cost-node-rent">单台租金</label>
+                <div class="cost-rent-quote">
+                  <input id="cost-node-rent" type="number" min="0" step="any" value="12" required>
+                  <select id="cost-node-rent-period" data-rent-for="node-rent" aria-label="单台租金的报价周期" aria-describedby="cost-rent-note">
+                    <option value="hour">元 / 小时</option><option value="day">元 / 天</option><option value="month">元 / 月</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p id="cost-node-rent-summary" class="cost-note"></p>
+          </div>
+        </div>
+        <div id="cost-pd-fields" class="cost-fields cost-machine-quotes" hidden>
+          <div class="cost-field"><label for="cost-p-count">Prefill 台数</label><input id="cost-p-count" type="number" min="1" step="1" value="2" required></div>
+          <div class="cost-field">
+            <label for="cost-p-rent">每台 Prefill 租金</label>
+            <div class="cost-rent-quote">
+              <input id="cost-p-rent" type="number" min="0" step="any" value="4" required>
+              <select id="cost-p-rent-period" data-rent-for="p-rent" aria-label="每台 Prefill 租金的报价周期" aria-describedby="cost-rent-note">
+                <option value="hour">元 / 小时</option><option value="day">元 / 天</option><option value="month">元 / 月</option>
+              </select>
+            </div>
+          </div>
+          <div class="cost-field"><label for="cost-d-count">Decode 台数</label><input id="cost-d-count" type="number" min="1" step="1" value="1" required></div>
+          <div class="cost-field">
+            <label for="cost-d-rent">每台 Decode 租金</label>
+            <div class="cost-rent-quote">
+              <input id="cost-d-rent" type="number" min="0" step="any" value="4" required>
+              <select id="cost-d-rent-period" data-rent-for="d-rent" aria-label="每台 Decode 租金的报价周期" aria-describedby="cost-rent-note">
+                <option value="hour">元 / 小时</option><option value="day">元 / 天</option><option value="month">元 / 月</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="cost-note" id="cost-rent-note">切换周期会换算已有报价。每天按 24 小时，每月按 30 天。</p>
+      </fieldset>
+    </div>
+
+    <div class="cost-results panel" id="cost-results">
+      <div class="cost-result-head"><h3>利润估算</h3><a class="cost-jump" href="#cost">调整参数</a></div>
+      <div class="cost-primary" aria-live="polite" aria-atomic="true"><span>每日利润</span><output id="cost-profit">—</output></div>
+      <dl class="cost-totals">
+        <div><dt>实际日收入</dt><dd id="cost-daily">—</dd></div>
+        <div><dt>每日机器租金</dt><dd id="cost-rental">—</dd></div>
+        <div><dt>30 天利润</dt><dd id="cost-monthly">—</dd></div>
+        <div><dt>毛利率</dt><dd id="cost-margin">—</dd></div>
+        <div><dt>每日繁忙小时</dt><dd id="cost-active-hours">—</dd></div>
+      </dl>
+      <p id="cost-error" class="cost-error" role="alert" hidden></p>
+      <div class="cost-table-scroll" tabindex="0" role="region" aria-label="每日收入明细">
+        <table>
+          <caption>每日收入明细</caption>
+          <thead><tr><th scope="col">Token 类型</th><th scope="col">整集群吞吐 <small><span data-cost-unit>TPS</span></small></th><th scope="col">每日 Token 量</th><th scope="col">实际日收入</th></tr></thead>
+          <tbody id="cost-breakdown"></tbody>
+        </table>
+      </div>
+      <div id="cost-infra"></div>
+      <p class="cost-note cost-assumptions">实际收入也是客户的 token 费用。日利润仅扣除 24 小时机器租金，30 天按相同负载和价格推算。</p>
+    </div>
+  </div>
+</section>

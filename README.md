@@ -4,7 +4,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-[Open the online calculator](https://luminolt.cn/what-the-flops/)
+[Accelerator calculator](https://luminolt.cn/what-the-flops/) · [Inference cost calculator](https://luminolt.cn/what-the-flops/#cost)
 
 Forget the marketing name. Show me what you can compute. Different metric, different identity.
 
@@ -31,6 +31,14 @@ Use Conventional Commits and tag releases as `vMAJOR.MINOR.PATCH`. During 0.x de
 - Roofline estimates; searchable specifications, field-level sources and JSON export.
 - English and Simplified Chinese, with live switching that keeps current selections. The calculator opens in English on the first visit and remembers your language and theme when browser storage is available.
 - Responsive, touch-friendly layouts. The metric matrix and catalog reflow into readable cards on narrow screens.
+
+## Inference pricing and profit
+
+Select a model and tariff from the [mainland API price snapshot](data/model-prices.json), or enter a custom price in CNY per million tokens. Official links, tariff conditions and check dates are available in the price table.
+
+Enter throughput for the whole cluster, or enter input per prefill node and output per decode node with their respective node counts and rental rates. For whole-cluster throughput, enter a total rental quote or multiply a per-node quote by the number of machines. The rental count applies to cost only. All quotes support hourly, daily and 30-day monthly periods. For a pure prefill compute measurement, assume cache hits add no compute overhead. The uncached share is `1 − token hit rate`, so total input is `compute throughput / (1 − token hit rate)`. For example, 400 uncached tokens/s at a 60% hit rate gives 1,000 input tokens/s: 400 uncached and 600 cached. Both streams are billed at their respective prices. At a 100% hit rate, enter the measured total or the measured streams instead. You can also split a known total by hit rate directly. TPS and TPM refer to busy-period throughput over the same time window.
+
+Set the selling price as a percentage of the reference rates (80% for a 20% discount, 200% for double the price). Daily income sums each stream’s volume in millions of tokens at its resulting selling price. Rental covers all 24 hours. Gross profit deducts this rental; other expenses and separately billed cache writes or tools are outside the estimate. The break-even prices retain the effective price ratios for cached input, uncached input and output. Daily projections use the selected tariff throughout.
 
 ## How the roast works
 
@@ -61,12 +69,17 @@ The result is a fictional alias, not a real SKU, a product tier, or a claim of e
 ├── README.md
 ├── README.zh-CN.md
 ├── data/
-│   └── accelerators.json  # Specs, source URLs, field notes and status
+│   ├── accelerators.json  # Specs, source URLs, field notes and status
+│   └── model-prices.json  # Model tariffs, scopes and official pricing sources
 └── src/
     ├── index.html         # HTML template
     ├── style.css          # Responsive UI and themes
     ├── i18n.js            # English/Chinese interface and metadata
-    └── app.js             # Calculator, alias generation and catalog
+    ├── app.js             # Accelerator calculator and catalog
+    ├── cost.html          # Inference cost calculator controls
+    ├── cost.js            # Throughput, rental and profit calculations
+    ├── cost.css           # Cost calculator layout
+    └── cost-i18n.js       # Bilingual cost calculator labels
 ```
 
 ## Roadmap

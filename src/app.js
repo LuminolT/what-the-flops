@@ -40,10 +40,29 @@ function refreshLocale(){
  $('cardCount').textContent=cards.length.toString().padStart(2,'0');
  $('sourceList').innerHTML=Object.entries(DATA.sources).map(([id,s])=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(loc(s.title))} ↗</a>`).join('');
  $('a').value=selectedA||'pro6000';$('b').value=selectedB||'b300';$('vendor').value=selectedVendor||'all';
- render();if($('detail').open&&detailCard)showDetail(detailCard,detailField);
+ render();
+ renderCost();
+ if($('detail').open&&detailCard)showDetail(detailCard,detailField);
+}
+function markCurrentSection() {
+ const links = document.querySelectorAll('.top nav a[href^="#"]');
+ const section = location.hash === '#cost-results' ? '#cost' : location.hash;
+ const active = Array.from(links).find(link => link.hash === section) || links[0];
+ for (const link of links) {
+  link.classList.toggle('active',link === active);
+  if (link === active) link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
+ }
 }
 function init(){
+ const header = document.querySelector('header.top');
+ const syncNavHeight = () => document.documentElement.style.setProperty('--nav-height', header.offsetHeight + 'px');
+ markCurrentSection();
+ window.addEventListener('hashchange',markCurrentSection);
+ initCost();
  captureStatic();refreshLocale();
+ syncNavHeight();
+ new ResizeObserver(syncNavHeight).observe(header);
  for(const [id,code] of [['langZH','zh'],['langEN','en']])$(id).addEventListener('click',()=>{lang=code;try{localStorage.setItem('wtf-lang',lang)}catch{}refreshLocale()});
  ['a','b','na','nb','strict','divisor','tier','intensity','roofPrecision'].forEach(id=>$(id).addEventListener('input',render));
  ['na','nb'].forEach(id=>$(id).addEventListener('blur',()=>{$(id).value=count(id)}));

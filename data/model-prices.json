@@ -1,0 +1,188 @@
+[
+  {
+    "id": "glm-5.3",
+    "model": "glm-5.3",
+    "provider": "Zhipu AI",
+    "scope": {
+      "en": "1M context. Standard China API. Cache storage is temporarily free.",
+      "zh": "1M 上下文，国内标准 API 按量计费。缓存存储限时免费。"
+    },
+    "cached": 2,
+    "uncached": 8,
+    "output": 28,
+    "source": "BigModel API pricing · Latest models",
+    "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "glm-5.4",
+    "model": "glm-5.4",
+    "provider": "Zhipu AI",
+    "pricing_status": "unpublished",
+    "tier": {
+      "en": "API price pending",
+      "zh": "API 单价待公布"
+    },
+    "scope": {
+      "en": "Available in GLM Coding Plan. No public per-token API prices yet. Enter your own three assumed rates to model a private quote.",
+      "zh": "已开放给 GLM Coding Plan 用户，尚无公开的 API 按量单价。可手动填写三项假设单价试算。"
+    },
+    "cached": null,
+    "uncached": null,
+    "output": null,
+    "source": "BigModel · GLM-5.4 availability",
+    "url": "https://docs.bigmodel.cn/cn/guide/models/glm-5.4",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "glm-5.3-flash",
+    "model": "glm-5.3-flash",
+    "provider": "Zhipu AI",
+    "scope": {
+      "en": "1M context. Standard China API. Cache storage is temporarily free.",
+      "zh": "1M 上下文，国内标准 API 按量计费。缓存存储限时免费。"
+    },
+    "cached": 0.23,
+    "uncached": 0.8,
+    "output": 2.8,
+    "source": "BigModel API pricing · Latest models",
+    "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "glm-5.3-flashx",
+    "model": "glm-5.3-flashx",
+    "provider": "Zhipu AI",
+    "scope": {
+      "en": "1M context. Standard China API. Cache storage is temporarily free.",
+      "zh": "1M 上下文，国内标准 API 按量计费。缓存存储限时免费。"
+    },
+    "cached": 0.57,
+    "uncached": 2,
+    "output": 7,
+    "source": "BigModel API pricing · Latest models",
+    "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "deepseek-flash-peak",
+    "model": "deepseek-v4.1-flash",
+    "provider": "DeepSeek",
+    "scope": {
+      "en": "API model ID: deepseek-flash. Peak · V4.1-Flash-1017, 1M context. Mon–Fri 09:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese public holidays.",
+      "zh": "API 调用名为 deepseek-flash。高峰 · V4.1-Flash-1017，1M 上下文。北京时间周一至周五 09:00–12:00、14:00–18:00，中国法定节假日除外。"
+    },
+    "cached": 0.04,
+    "uncached": 2,
+    "output": 8,
+    "source": "DeepSeek model pricing · Model details, note 2",
+    "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "checked_on": "2026-11-30",
+    "tier": {
+      "en": "Peak",
+      "zh": "高峰"
+    }
+  },
+  {
+    "id": "deepseek-flash-offpeak",
+    "model": "deepseek-v4.1-flash",
+    "provider": "DeepSeek",
+    "scope": {
+      "en": "API model ID: deepseek-flash. Off-peak · V4.1-Flash-1017, 1M context. All Beijing-time hours outside weekday 09:00–12:00 and 14:00–18:00, plus weekends and Chinese public holidays.",
+      "zh": "API 调用名为 deepseek-flash。空闲 · V4.1-Flash-1017，1M 上下文。北京时间周一至周五 09:00–12:00、14:00–18:00 以外时段，以及周末、法定节假日全天。"
+    },
+    "cached": 0.02,
+    "uncached": 1,
+    "output": 4,
+    "source": "DeepSeek model pricing · Model details, note 2",
+    "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "checked_on": "2026-11-30",
+    "tier": {
+      "en": "Off-peak",
+      "zh": "空闲"
+    }
+  },
+  {
+    "id": "kimi-k3.1-pro",
+    "model": "kimi-k3.1-pro",
+    "provider": "Moonshot AI",
+    "scope": {
+      "en": "Mainland China, real-time API. Cache writes cost ¥13 (5 min) or ¥26 (1 h) per million tokens and replace uncached input billing. Tool fees are separate.",
+      "zh": "国内实时 API。5 分钟缓存写入 ¥13，1 小时写入 ¥26（每百万 token）；写入与未缓存输入互斥。工具另计。"
+    },
+    "cached": 1.3,
+    "uncached": 13,
+    "output": 68,
+    "url": "https://www.kimi.com/resources/model-api",
+    "source": "Kimi API · 国内 API 推理价格 / China API rates",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "kimi-k3.1-pro-highspeed",
+    "model": "kimi-k3.1-pro-highspeed",
+    "provider": "Moonshot AI",
+    "scope": {
+      "en": "Mainland China, real-time API. Cache writes cost ¥26 (5 min) or ¥52 (1 h) per million tokens and replace uncached input billing. Tool fees are separate.",
+      "zh": "国内实时 API。5 分钟缓存写入 ¥26，1 小时写入 ¥52（每百万 token）；写入与未缓存输入互斥。工具另计。"
+    },
+    "cached": 1.3,
+    "uncached": 26,
+    "output": 136,
+    "url": "https://www.kimi.com/resources/model-api",
+    "source": "Kimi API · 国内 API 推理价格 / China API rates",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "kimi-k3",
+    "model": "kimi-k3",
+    "provider": "Moonshot AI",
+    "scope": {
+      "en": "Mainland China, real-time API. Cache writes cost ¥20 (5 min) or ¥40 (1 h) per million tokens and replace uncached input billing. Tool fees are separate.",
+      "zh": "国内实时 API。5 分钟缓存写入 ¥20，1 小时写入 ¥40（每百万 token）；写入与未缓存输入互斥。工具另计。"
+    },
+    "cached": 2,
+    "uncached": 20,
+    "output": 100,
+    "url": "https://www.kimi.com/resources/model-api",
+    "source": "Kimi API · 国内 API 推理价格 / China API rates",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "qwen3.8-27b-implicit",
+    "model": "qwen3.8-27b",
+    "provider": "Alibaba Cloud Model Studio",
+    "scope": {
+      "en": "Beijing, online inference with implicit caching. No extra cache creation fee.",
+      "zh": "华北 2（北京），在线推理，隐式缓存，无额外缓存创建费。"
+    },
+    "cached": 0.6,
+    "uncached": 3,
+    "output": 12,
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-27b",
+    "source": "Alibaba Cloud Model Studio · Qwen3.8-27B Beijing pricing",
+    "checked_on": "2026-11-30",
+    "tier": {
+      "en": "Implicit cache",
+      "zh": "隐式缓存"
+    }
+  },
+  {
+    "id": "qwen3.8-27b-explicit",
+    "model": "qwen3.8-27b",
+    "provider": "Alibaba Cloud Model Studio",
+    "scope": {
+      "en": "Beijing, online inference with explicit caching. New cache entries cost ¥3.75 per million input tokens.",
+      "zh": "华北 2（北京），在线推理，显式缓存。创建缓存的输入按 ¥3.75/百万 token 计费。"
+    },
+    "cached": 0.3,
+    "uncached": 3,
+    "output": 12,
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-27b",
+    "source": "Alibaba Cloud Model Studio · Qwen3.8-27B Beijing pricing",
+    "checked_on": "2026-11-30",
+    "tier": {
+      "en": "Explicit cache",
+      "zh": "显式缓存"
+    }
+  }
+]

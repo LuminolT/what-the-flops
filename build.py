@@ -70,6 +70,29 @@ def validate(data):
             validate_evidence(reason, sources, as_of, location)
 
 
+def model_prices():
+    prices = json.loads((ROOT / "data/model-prices.json").read_text(encoding="utf-8"))
+    ids = [price["id"] for price in prices]
+    if not ids or len(ids) != len(set(ids)) or "custom" in ids:
+        raise ValueError("Expected a nonempty catalog with unique model tier IDs")
+    for price in prices:
+        unpublished = price.get("pricing_status") == "unpublished"
+        for key in ("cached", "uncached", "output"):
+            value = price[key]
+            if unpublished:
+                if value is not None:
+                    raise ValueError(f"{price['id']}.{key}: unpublished prices must be null")
+                continue
+            if type(value) not in (int, float) or not isfinite(value) or value < 0:
+                raise ValueError(f"{price['id']}.{key}: expected a nonnegative CNY price per million tokens")
+        if not all(price["scope"].get(locale, "").strip() for locale in ("zh", "en")):
+            raise ValueError(f"{price['id']}: missing bilingual pricing scope")
+        if urlsplit(price["url"]).scheme != "https" or not urlsplit(price["url"]).hostname:
+            raise ValueError(f"{price['id']}: expected an official pricing URL")
+        date.fromisoformat(price["checked_on"])
+    return prices
+
+
 def build():
     data = json.loads((ROOT / "data/accelerators.json").read_text(encoding="utf-8"))
     validate(data)
@@ -81,9 +104,14 @@ def build():
         "{{CARD_COUNT}}": str(len(data["cards"])),
         "{{METRIC_COUNT}}": f"{len(METRICS):02d}",
         "{{VENDOR_COUNT}}": f"{len({card['vendor'] for card in data['cards']}):02d}",
-        "/*__CSS__*/": (src / "style.css").read_text(encoding="utf-8"),
-        "/*__I18N__*/": (src / "i18n.js").read_text(encoding="utf-8"),
-        "/*__JS__*/": (src / "app.js").read_text(encoding="utf-8"),
+        "<!--__COST_HTML__-->": (src / "cost.html").read_text(encoding="utf-8"),
+        "/*__CSS__*/": "\n".join((src / name).read_text(encoding="utf-8")
+                                 for name in ("style.css", "cost.css")),
+        "/*__I18N__*/": "\n".join((src / name).read_text(encoding="utf-8")
+                                  for name in ("i18n.js", "cost-i18n.js")),
+        "/*__JS__*/": "\n".join((src / name).read_text(encoding="utf-8")
+                                for name in ("cost.js", "app.js")),
+        "/*__PRICES__*/": json.dumps(model_prices(), ensure_ascii=False, allow_nan=False).replace("</", "<\\/"),
         "/*__DATA__*/": json.dumps(data, ensure_ascii=False, allow_nan=False).replace("</", "<\\/"),
     }
     for placeholder, content in replacements.items():
